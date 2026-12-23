@@ -7,8 +7,8 @@ import { hasSignalTag } from "./tags";
 /** Why a belay order was issued. */
 export interface Match {
   /** Kind of signal that matched. */
-  reason: "tag" | "pattern" | "label";
-  /** The configured tag, pattern or label that matched. */
+  reason: "tag" | "pattern" | "label" | "paths";
+  /** The configured tag, pattern, label or path list that matched. */
   matched: string;
 }
 

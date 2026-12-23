@@ -32,6 +32,7 @@ export function resolveConfig(): ResolvedConfig {
     tags: parseList(core.getInput(Inputs.SIGNAL_TAGS)),
     patterns: parseList(core.getInput(Inputs.SIGNAL_PATTERNS), LIST_SEPARATOR),
     labels: parseList(core.getInput(Inputs.SIGNAL_LABELS)),
+    skipPaths: parseList(core.getInput(Inputs.SKIP_PATHS), GLOB_SEPARATOR),
   };
 
   const control: WorkflowControl = {
@@ -59,6 +60,9 @@ export function resolveConfig(): ResolvedConfig {
 
 /** A comma, unless it belongs to a regex quantifier such as `{1,3}`. */
 const LIST_SEPARATOR = /(?<!\{\d+),|,(?!\d*\})/;
+
+/** A newline, or a comma outside a `{a,b}` glob group. */
+const GLOB_SEPARATOR = /\n|,(?![^{}]*\})/;
 
 function parseList(input: string, separator: string | RegExp = ","): string[] {
   return input

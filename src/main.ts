@@ -1,7 +1,8 @@
 import * as core from "@actions/core";
 
-import { evaluate } from "@/checkers";
-import { Outputs, resolveConfig } from "@/config";
+import { type Match, evaluate, onlySkippablePaths } from "@/checkers";
+import { Outputs, type ResolvedConfig, resolveConfig } from "@/config";
+import { getChangedFiles } from "@/github/files";
 import { resolveHandler } from "@/workflow";
 
 /**
@@ -12,7 +13,8 @@ import { resolveHandler } from "@/workflow";
 export async function run(): Promise<void> {
   try {
     const config = resolveConfig();
-    const match = evaluate(config.signals, config.context);
+    const match =
+      evaluate(config.signals, config.context) ?? (await matchPaths(config));
     const matched = match !== undefined;
     const issued = matched && !config.control.dryRun;
 
@@ -37,4 +39,20 @@ export async function run(): Promise<void> {
   } catch (error) {
     core.setFailed(error instanceof Error ? error.message : String(error));
   }
+}
+
+/** Calls the API only when `skip_paths` is set and no signal matched. */
+async function matchPaths({
+  signals,
+  control,
+}: ResolvedConfig): Promise<Match | undefined> {
+  if (signals.skipPaths.length === 0) {
+    return undefined;
+  }
+
+  const files = await getChangedFiles(control.githubToken);
+
+  return files && onlySkippablePaths(files, signals.skipPaths)
+    ? { reason: "paths", matched: signals.skipPaths.join(",") }
+    : undefined;
 }

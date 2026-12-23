@@ -17,6 +17,8 @@ export interface PushPayload {
  */
 export interface PullRequestPayload {
   pull_request?: {
+    number?: number;
+    changed_files?: number;
     title: string;
     labels: Label[];
     head?: { repo?: { full_name: string } | null };

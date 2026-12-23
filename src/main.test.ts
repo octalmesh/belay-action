@@ -2,8 +2,9 @@ import * as core from "@actions/core";
 
 import { describe, expect, it, vi } from "vitest";
 
-import { evaluate } from "@/checkers";
+import { evaluate, onlySkippablePaths } from "@/checkers";
 import { Outputs, type ResolvedConfig, resolveConfig } from "@/config";
+import { getChangedFiles } from "@/github/files";
 import { resolveHandler } from "@/workflow";
 
 import { run } from "./main";
@@ -16,6 +17,11 @@ vi.mock("@actions/core", () => ({
 
 vi.mock("@/checkers", () => ({
   evaluate: vi.fn(),
+  onlySkippablePaths: vi.fn(),
+}));
+
+vi.mock("@/github/files", () => ({
+  getChangedFiles: vi.fn(),
 }));
 
 vi.mock("@/config", () => ({
@@ -33,7 +39,7 @@ vi.mock("@/workflow", () => ({
 }));
 
 const baseConfig: ResolvedConfig = {
-  signals: { tags: [], patterns: [], labels: [] },
+  signals: { tags: [], patterns: [], labels: [], skipPaths: [] },
   control: { onMatch: "report", githubToken: "token", dryRun: false },
   context: { commitMessage: "", prTitle: "", prLabels: [] },
 };
@@ -85,6 +91,24 @@ describe("run", () => {
     expect(core.setOutput).toHaveBeenCalledWith(Outputs.ISSUED, "false");
     expect(core.setOutput).toHaveBeenCalledWith(Outputs.WOULD_ISSUE, "true");
     expect(resolveHandler).not.toHaveBeenCalled();
+  });
+
+  it("issues a belay order when only skippable paths changed", async () => {
+    vi.mocked(resolveConfig).mockReturnValue({
+      ...baseConfig,
+      signals: { ...baseConfig.signals, skipPaths: ["docs/**"] },
+    });
+    vi.mocked(evaluate).mockReturnValue(undefined);
+    vi.mocked(getChangedFiles).mockResolvedValue(["docs/a.md"]);
+    vi.mocked(onlySkippablePaths).mockReturnValue(true);
+    vi.mocked(resolveHandler).mockReturnValue({
+      execute: vi.fn().mockResolvedValue(undefined),
+    });
+
+    await run();
+
+    expect(core.setOutput).toHaveBeenCalledWith(Outputs.REASON, "paths");
+    expect(core.setOutput).toHaveBeenCalledWith(Outputs.MATCHED, "docs/**");
   });
 
   it("fails the action with the error message when resolving config throws", async () => {

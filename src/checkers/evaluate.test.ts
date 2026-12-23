@@ -8,6 +8,7 @@ const signals: SignalConfig = {
   tags: ["[ci-skip]", "[skip-ci]"],
   patterns: [],
   labels: ["ci-skip", "skip-ci"],
+  skipPaths: [],
 };
 
 const context: GitContext = {
@@ -73,7 +74,7 @@ describe("evaluate", () => {
   it("returns false when all signal lists are empty", () => {
     expect(
       evaluate(
-        { tags: [], patterns: [], labels: [] },
+        { tags: [], patterns: [], labels: [], skipPaths: [] },
         { ...context, commitMessage: "[ci-skip] this should not match" },
       ),
     ).toBeUndefined();
