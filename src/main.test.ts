@@ -68,6 +68,17 @@ describe("run", () => {
     expect(core.setFailed).toHaveBeenCalledWith("bad input");
   });
 
+  it("fails the action when something other than an Error is thrown", async () => {
+    vi.mocked(resolveConfig).mockImplementation(() => {
+      // oxlint-disable-next-line typescript/only-throw-error
+      throw "plain string";
+    });
+
+    await run();
+
+    expect(core.setFailed).toHaveBeenCalledWith("plain string");
+  });
+
   it("fails the action with the error message when the handler throws", async () => {
     vi.mocked(resolveConfig).mockReturnValue(baseConfig);
     vi.mocked(evaluate).mockReturnValue(true);
