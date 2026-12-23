@@ -218,13 +218,14 @@ as standard JavaScript regular expressions.
   <h2>Inputs</h2>
 </div>
 
-| Input             | Required | Default               | Description                                                                             |
-|-------------------|----------|-----------------------|-----------------------------------------------------------------------------------------|
-| `signal_tags`     | No       | `[ci-skip],[skip-ci]` | Comma-separated substrings to match against the commit message and PR title             |
-| `signal_patterns` | No       | -                     | Comma-separated regex patterns to match against the commit message and PR title         |
-| `signal_labels`   | No       | `ci-skip,skip-ci`     | Comma-separated PR label names that trigger a belay order                               |
-| `on_match`        | No       | `report`              | Action to execute on match. Accepted values: `report`, `cancel`                         |
-| `github_token`    | No       | `${{ github.token }}` | GitHub token used to cancel the workflow run. Required only when `on_match` is `cancel` |
+| Input                 | Required | Default               | Description                                                                             |
+|-----------------------|----------|-----------------------|-----------------------------------------------------------------------------------------|
+| `signal_tags`         | No       | `[ci-skip],[skip-ci]` | Comma-separated substrings to match against the commit message and PR title             |
+| `signal_patterns`     | No       | -                     | Comma-separated regex patterns to match against the commit message and PR title         |
+| `signal_labels`       | No       | `ci-skip,skip-ci`     | Comma-separated PR label names that trigger a belay order                               |
+| `ignore_fork_signals` | No | `false`             | Ignore the commit message and PR title of pull requests from forks (labels still apply) |
+| `on_match`            | No       | `report`              | Action to execute on match. Accepted values: `report`, `cancel`                         |
+| `github_token`        | No       | `${{ github.token }}` | GitHub token used to cancel the workflow run. Required only when `on_match` is `cancel` |
 
 <div align="center">
   <h2>Outputs</h2>
@@ -273,6 +274,12 @@ The first match issues a belay order.
 The list is comma-separated; the comma of a quantifier such as `{1,3}` is kept.
 Write any other literal comma as `\x2c`
 (`\\x2c` inside a double-quoted YAML string).
+
+### Pull requests from forks
+
+The author of a pull request controls its title, so a fork can skip your jobs,
+and a skipped job passes a required check. Set `ignore_fork_signals: "true"` to
+trust only labels on forks.
 
 ### Labels
 

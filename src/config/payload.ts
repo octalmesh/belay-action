@@ -19,7 +19,9 @@ export interface PullRequestPayload {
   pull_request?: {
     title: string;
     labels: Label[];
+    head?: { repo?: { full_name: string } | null };
   } | null;
+  repository?: { full_name?: string };
 }
 
 /**

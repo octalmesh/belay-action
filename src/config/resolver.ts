@@ -1,10 +1,14 @@
 import * as core from "@actions/core";
+import * as github from "@actions/github";
 
 import { WorkflowControl } from "@/config";
 import { parseWorkflowAction } from "@/workflow";
 
+import { parseBoolean } from "./boolean";
 import { Inputs } from "./constants";
 import { type GitContext, getGitContext } from "./context";
+import { isForkPullRequest } from "./fork";
+import { type Payload } from "./payload";
 import { type SignalConfig } from "./signal";
 
 /**
@@ -35,7 +39,19 @@ export function resolveConfig(): ResolvedConfig {
     githubToken: core.getInput(Inputs.GITHUB_TOKEN),
   };
 
-  const context = getGitContext();
+  const ignoreForkSignals = parseBoolean(
+    core.getInput(Inputs.IGNORE_FORK_SIGNALS),
+    Inputs.IGNORE_FORK_SIGNALS,
+  );
+
+  let context = getGitContext();
+
+  if (
+    ignoreForkSignals &&
+    isForkPullRequest(github.context.payload as Payload)
+  ) {
+    context = { ...context, commitMessage: "", prTitle: "" };
+  }
 
   return { signals, control, context };
 }

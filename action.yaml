@@ -40,6 +40,14 @@ inputs:
     required: false
     default: "ci-skip,skip-ci"
 
+  ignore_fork_signals:
+    description: |
+      When `true`, the commit message and pull request title of a pull request
+      from a fork are ignored. Labels still apply.
+      Accepted values: true, false.
+    required: false
+    default: "false"
+
   on_match:
     description: |
       Action to execute when a belay order is issued.

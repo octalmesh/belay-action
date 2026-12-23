@@ -16,6 +16,15 @@ vi.mock("@actions/core", () => ({
   getInput: vi.fn(),
 }));
 
+vi.mock("@actions/github", () => ({
+  context: {
+    payload: {
+      repository: { full_name: "octalmesh/belay-action" },
+      pull_request: { head: { repo: { full_name: "someone/fork" } } },
+    },
+  },
+}));
+
 vi.mock("./context", () => ({
   getGitContext: vi.fn(),
 }));
@@ -77,6 +86,16 @@ describe("resolveConfig", () => {
     await withInputs({ [Inputs.GITHUB_TOKEN]: "secret-token" });
 
     expect(resolveConfig().control.githubToken).toBe("secret-token");
+  });
+
+  it("drops the title and commit message of a fork when asked to", async () => {
+    await withInputs({ [Inputs.IGNORE_FORK_SIGNALS]: "true" });
+
+    expect(resolveConfig().context).toEqual({
+      commitMessage: "",
+      prTitle: "",
+      prLabels: ["ci-skip"],
+    });
   });
 
   it("includes the Git context from getGitContext", async () => {
