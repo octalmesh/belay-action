@@ -1,0 +1,110 @@
+# ============================================================================ #
+#                               Publish Workflow                               #
+# ============================================================================ #
+# Runs when a GitHub Release is published - the one deliberate, human click on #
+# the draft that release-post.yaml prepared. "Publishing" an action means      #
+# moving its major tag (v1, v2, ...) onto the release, so "@v1" resolves to    #
+# the latest 1.x.y. The tag never moves backwards and pre-releases never move  #
+# it.                                                                          #
+#                                                                              #
+# Auth: the GitHub App (BOT_CLIENT_ID, BOT_PRIVATE_KEY).                       #
+#                                                                              #
+# See: docs/RELEASING.md - for more details on the release process.            #
+# ============================================================================ #
+
+name: "Releasing: Publish"
+
+on:
+  release:
+    types: ["published"]
+
+concurrency:
+  group: "publish"
+  cancel-in-progress: false
+
+permissions:
+  contents: "read"
+
+defaults:
+  run:
+    shell: "bash"
+
+jobs:
+  publish:
+    name: "Move Major Tag"
+    if: >-
+      !github.event.release.prerelease &&
+      startsWith(github.event.release.tag_name, 'v')
+    runs-on: "ubuntu-latest"
+    timeout-minutes: 15
+
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+
+    steps:
+      - name: "Setup: GitHub App token"
+        id: "app"
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.BOT_CLIENT_ID || vars.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+
+      - name: "Setup: Checkout repository"
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          fetch-depth: 0
+          fetch-tags: true
+          token: ${{ steps.app.outputs.token }}
+
+      - name: "Setup: pnpm"
+        uses: pnpm/action-setup@v6
+
+      - name: "Setup: Node.js"
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: "pnpm"
+
+      - name: "Setup: Install dependencies"
+        run: "pnpm install --frozen-lockfile"
+
+      - name: "Check: Release tag matches package version"
+        run: |
+          VERSION=$(jq -r .version package.json)
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "::error::Release tag '$TAG' does not match package.json version '$VERSION'."
+            exit 1
+          fi
+
+      - name: "Run: Verify"
+        run: "pnpm run check"
+
+      - name: "Check: dist/ matches a fresh build"
+        run: |
+          if [ -n "$(git status --porcelain -- dist)" ]; then
+            echo "::error::dist/ at $TAG doesn't match a fresh build - refusing to move the major tag."
+            exit 1
+          fi
+
+      - name: "Setup: Git identity"
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          SLUG: ${{ steps.app.outputs.app-slug }}
+        run: |
+          ID=$(gh api "/users/${SLUG}[bot]" --jq .id)
+          git config user.name "${SLUG}[bot]"
+          git config user.email "${ID}+${SLUG}[bot]@users.noreply.github.com"
+
+      - name: "Run: Move major tag"
+        run: |
+          MAJOR="${TAG%%.*}"
+          LATEST=$(git tag --list "$MAJOR.*.*" | sort -V | tail -n1)
+
+          if [ "$LATEST" != "$TAG" ]; then
+            echo "::notice::$LATEST is newer than $TAG - $MAJOR stays where it is."
+            exit 0
+          fi
+
+          git tag --force "$MAJOR" "$TAG^{commit}"
+          git push --force origin "refs/tags/$MAJOR"
