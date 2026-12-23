@@ -55,6 +55,14 @@ inputs:
     required: false
     default: "report"
 
+  dry_run:
+    description: |
+      When `true`, only report the decision: `would_issue`, `reason` and
+      `matched` are set, `issued` stays "false" and nothing is cancelled.
+      Accepted values: true, false.
+    required: false
+    default: "false"
+
   github_token:
     description: |
       GitHub token used for GitHub API requests when `on_match` is `cancel`.
@@ -66,6 +74,10 @@ outputs:
   issued:
     description: |
       Returns "true" if a belay order was issued, "false" otherwise.
+
+  would_issue:
+    description: |
+      The decision regardless of `dry_run`: "true" or "false".
 
   reason:
     description: |

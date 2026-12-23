@@ -19,7 +19,12 @@ vi.mock("@/checkers", () => ({
 }));
 
 vi.mock("@/config", () => ({
-  Outputs: { ISSUED: "issued", REASON: "reason", MATCHED: "matched" },
+  Outputs: {
+    ISSUED: "issued",
+    WOULD_ISSUE: "would_issue",
+    REASON: "reason",
+    MATCHED: "matched",
+  },
   resolveConfig: vi.fn(),
 }));
 
@@ -29,7 +34,7 @@ vi.mock("@/workflow", () => ({
 
 const baseConfig: ResolvedConfig = {
   signals: { tags: [], patterns: [], labels: [] },
-  control: { onMatch: "report", githubToken: "token" },
+  control: { onMatch: "report", githubToken: "token", dryRun: false },
   context: { commitMessage: "", prTitle: "", prLabels: [] },
 };
 
@@ -60,6 +65,25 @@ describe("run", () => {
     await run();
 
     expect(core.setOutput).toHaveBeenCalledWith(Outputs.ISSUED, "false");
+    expect(resolveHandler).not.toHaveBeenCalled();
+  });
+
+  it("only reports the decision in a dry run", async () => {
+    vi.mocked(resolveConfig).mockReturnValue({
+      ...baseConfig,
+      control: { ...baseConfig.control, dryRun: true },
+    });
+    vi.mocked(evaluate).mockReturnValue({
+      reason: "tag",
+      matched: "[ci-skip]",
+    });
+    vi.mocked(resolveHandler).mockClear();
+    vi.mocked(core.setOutput).mockClear();
+
+    await run();
+
+    expect(core.setOutput).toHaveBeenCalledWith(Outputs.ISSUED, "false");
+    expect(core.setOutput).toHaveBeenCalledWith(Outputs.WOULD_ISSUE, "true");
     expect(resolveHandler).not.toHaveBeenCalled();
   });
 

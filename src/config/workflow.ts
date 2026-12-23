@@ -8,4 +8,6 @@ export interface WorkflowControl {
   onMatch: WorkflowActionType;
   /** GitHub token passed to the selected workflow handler. */
   githubToken: string;
+  /** Report the decision without acting on it. */
+  dryRun: boolean;
 }

@@ -37,6 +37,7 @@ export function resolveConfig(): ResolvedConfig {
   const control: WorkflowControl = {
     onMatch: parseWorkflowAction(core.getInput(Inputs.ON_MATCH)),
     githubToken: core.getInput(Inputs.GITHUB_TOKEN),
+    dryRun: parseBoolean(core.getInput(Inputs.DRY_RUN), Inputs.DRY_RUN),
   };
 
   const ignoreForkSignals = parseBoolean(

@@ -231,11 +231,12 @@ as standard JavaScript regular expressions.
   <h2>Outputs</h2>
 </div>
 
-| Output    | Description                                               |
-|-----------|-----------------------------------------------------------|
-| `issued`  | `"true"` if a belay order was issued, `"false"` otherwise |
-| `reason`  | `tag`, `pattern` or `label`; empty if nothing matched     |
-| `matched` | The configured signal that matched; empty if nothing did  |
+| Output        | Description                                               |
+|---------------|-----------------------------------------------------------|
+| `issued`      | `"true"` if a belay order was issued, `"false"` otherwise |
+| `would_issue` | The decision regardless of `dry_run`                      |
+| `reason`      | `tag`, `pattern` or `label`; empty if nothing matched     |
+| `matched`     | The configured signal that matched; empty if nothing did  |
 
 > [!NOTE]
 > The `issued` output is always set regardless of the `on_match` value.

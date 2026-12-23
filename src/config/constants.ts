@@ -7,6 +7,7 @@ export const Inputs = {
   SIGNAL_LABELS: "signal_labels",
   IGNORE_FORK_SIGNALS: "ignore_fork_signals",
   ON_MATCH: "on_match",
+  DRY_RUN: "dry_run",
   GITHUB_TOKEN: "github_token",
 } as const;
 
@@ -15,6 +16,7 @@ export const Inputs = {
  */
 export const Outputs = {
   ISSUED: "issued",
+  WOULD_ISSUE: "would_issue",
   REASON: "reason",
   MATCHED: "matched",
 } as const;

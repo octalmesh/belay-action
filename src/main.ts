@@ -13,7 +13,8 @@ export async function run(): Promise<void> {
   try {
     const config = resolveConfig();
     const match = evaluate(config.signals, config.context);
-    const issued = match !== undefined;
+    const matched = match !== undefined;
+    const issued = matched && !config.control.dryRun;
 
     core.debug(`Signal tags: ${config.signals.tags.join(", ")}`);
     core.debug(`Signal patterns: ${config.signals.patterns.join(", ")}`);
@@ -25,6 +26,7 @@ export async function run(): Promise<void> {
     core.debug(`On match: ${config.control.onMatch}`);
 
     core.setOutput(Outputs.ISSUED, String(issued));
+    core.setOutput(Outputs.WOULD_ISSUE, String(matched));
     core.setOutput(Outputs.REASON, match?.reason ?? "");
     core.setOutput(Outputs.MATCHED, match?.matched ?? "");
 
