@@ -1,8 +1,10 @@
 # ============================================================================ #
 #                                CodeQL Workflow                               #
 # ============================================================================ #
-# Runs GitHub CodeQL security and quality analysis on every push to dev, on    #
-# every pull request targeting dev, and on a weekly schedule.                  #
+# Runs GitHub CodeQL security and quality analysis on every push to dev and    #
+# release, on every pull request targeting either branch, and on a weekly      #
+# schedule. Two languages are analyzed: the TypeScript sources and the         #
+# workflow files themselves (this repository ships release automation).        #
 #                                                                              #
 # Skip tags (anywhere in commit message or PR title):                          #
 #   [ci-skip] - skips all workflows                                            #
@@ -11,65 +13,56 @@
 # Note: skip tags are ignored for scheduled runs.                              #
 # ============================================================================ #
 
-name: "CodeQL"
+name: "CI: CodeQL"
 
 on:
   workflow_dispatch:
   push:
-    branches: ["dev"]
+    branches: ["dev", "release"]
   pull_request:
-    branches: ["dev"]
+    branches: ["dev", "release"]
   schedule:
     # Runs every Monday at 6:00 AM UTC
     - cron: "0 6 * * 1"
 
 permissions:
-  contents: read
-  security-events: write
+  contents: "read"
+  security-events: "write"
 
 jobs:
-  # Check if the commit message contains skip tags
+  # Check if the commit message / PR title contains skip tags
   check:
     name: "Skip Check"
-    runs-on: ubuntu-latest
+    runs-on: "ubuntu-latest"
     outputs:
       should_skip: ${{ steps.belay.outputs.issued }}
 
     steps:
-      - name: "Setup: Checkout repository"
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          fetch-depth: 1
-
       - name: "Run: Check skip tags"
-        id: belay
+        id: "belay"
         # Scheduled runs: always execute regardless of skip tags
         if: github.event_name != 'schedule'
-        uses: OctalMesh/belay-action@release
+        uses: octalmesh/belay-action@v1
         with:
           signal_tags: "[ci-skip],[ql-skip]"
 
   # Perform CodeQL analysis
   analyze:
     name: "Analyze (${{ matrix.language }})"
-    needs: check
+    needs: "check"
     if: needs.check.outputs.should_skip != 'true'
-    runs-on: ubuntu-latest
+    runs-on: "ubuntu-latest"
     timeout-minutes: 30
 
     permissions:
-      actions: read
-      contents: read
-      packages: read
-      security-events: write
+      actions: "read"
+      contents: "read"
+      security-events: "write"
 
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - language: "javascript-typescript"
-            build-mode: "none"
+        language: ["javascript-typescript", "actions"]
 
     steps:
       - name: "Setup: Checkout repository"
@@ -78,25 +71,28 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: "Setup: pnpm"
+        if: matrix.language == 'javascript-typescript'
         uses: pnpm/action-setup@v6
 
       - name: "Setup: Node.js"
+        if: matrix.language == 'javascript-typescript'
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: "pnpm"
 
-      - name: "Setup: Install Node.js dependencies"
-        run: pnpm install --frozen-lockfile
+      - name: "Setup: Install dependencies"
+        if: matrix.language == 'javascript-typescript'
+        run: "pnpm install --frozen-lockfile"
 
       - name: "Setup: Initialize CodeQL"
         uses: github/codeql-action/init@v4
         with:
           config-file: "./.github/codeql/codeql-config.yaml"
-          languages: "${{ matrix.language }}"
-          build-mode: "${{ matrix.build-mode }}"
+          languages: ${{ matrix.language }}
+          build-mode: "none"
 
-      - name: "Run: Perform CodeQL analysis"
+      - name: "Run: Perform CodeQL Analysis"
         uses: github/codeql-action/analyze@v4
         with:
           category: "/language:${{ matrix.language }}"

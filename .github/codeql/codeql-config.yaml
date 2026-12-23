@@ -1,5 +1,5 @@
 # ============================================================================ #
-#               CodeQL Configuration for JavaScript/TypeScript                 #
+#                             CodeQL Configuration                             #
 # ============================================================================ #
 # This file defines the CodeQL analysis configuration for this project. It     #
 # specifies which paths to exclude from analysis, which query suites to run,   #
@@ -11,10 +11,10 @@ name: "CodeQL Configuration"
 paths-ignore:
   # Dependencies & build output
 
-  - "node_modules/**"
-  - "dist/**"
-  - "coverage/**"
-  - "out/**"
+  - "**/dist/**"
+  - "**/node_modules/**"
+  - "**/coverage/**"
+  - "docs/**"
 
   # Config & tooling
 
@@ -26,10 +26,8 @@ paths-ignore:
   - "**/testdata/**"
   - "**/__tests__/**"
   - "**/__mocks__/**"
-  - "**/*.test.{ts,js}"
-  - "**/*.spec.{ts,js}"
-  - "**/vitest.setup.*"
-  - "**/vitest.config.*"
+  - "**/*.test.{ts,js,mts,mjs,cts,cjs}"
+  - "**/*.spec.{ts,js,mts,mjs,cts,cjs}"
 
   # Type declarations
 
