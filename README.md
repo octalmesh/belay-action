@@ -214,6 +214,22 @@ as standard JavaScript regular expressions.
 > [!TIP]
 > Escape backslashes in YAML - `\(` becomes `\\(` in the input string.
 
+### Report or cancel
+
+|                | `report` with `if:`             | `cancel`                           |
+|----------------|---------------------------------|------------------------------------|
+| Effect         | The guarded jobs are skipped    | The whole current run is cancelled |
+| Commit status  | Green if everything else passes | Red cross                          |
+| Required check | Passes                          | Does not pass, merging is blocked  |
+
+`cancel` only affects the current workflow run; other workflows keep running.
+Use `!cancelled()` instead of `always()` in job conditions, so that a canceled
+run stays canceled while a failed skip check doesn't skip your jobs:
+
+```yaml
+if: ${{ !cancelled() && needs.check.outputs.should_skip != 'true' }}
+```
+
 <div align="center">
   <h2>Inputs</h2>
 </div>
@@ -225,7 +241,7 @@ as standard JavaScript regular expressions.
 | `signal_labels`       | No       | `ci-skip,skip-ci`     | Comma-separated PR label names that trigger a belay order                               |
 | `read_pr_commit`      | No       | `false`               | Also match the head commit message on `pull_request` events (`contents: read`)          |
 | `skip_paths`          | No       | -                     | Globs; skip when a pull request changes only matching files                             |
-| `ignore_fork_signals` | No | `false`             | Ignore the commit message and PR title of pull requests from forks (labels still apply) |
+| `ignore_fork_signals` | No       | `false`               | Ignore the commit message and PR title of pull requests from forks (labels still apply) |
 | `on_match`            | No       | `report`              | Action to execute on match. Accepted values: `report`, `cancel`                         |
 | `dry_run`             | No       | `false`               | Report the decision only: `issued` stays `false`, nothing is cancelled                  |
 | `github_token`        | No       | `${{ github.token }}` | GitHub token used to cancel the workflow run. Required only when `on_match` is `cancel` |
