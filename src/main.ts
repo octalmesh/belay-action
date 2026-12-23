@@ -2,6 +2,7 @@ import * as core from "@actions/core";
 
 import { type Match, evaluate, onlySkippablePaths } from "@/checkers";
 import { Outputs, type ResolvedConfig, resolveConfig } from "@/config";
+import { getHeadCommitMessage } from "@/github/commit";
 import { getChangedFiles } from "@/github/files";
 import { resolveHandler } from "@/workflow";
 
@@ -13,6 +14,15 @@ import { resolveHandler } from "@/workflow";
 export async function run(): Promise<void> {
   try {
     const config = resolveConfig();
+
+    if (config.readPrCommit) {
+      const message = await getHeadCommitMessage(config.control.githubToken);
+
+      if (message !== undefined) {
+        config.context = { ...config.context, commitMessage: message };
+      }
+    }
+
     const match =
       evaluate(config.signals, config.context) ?? (await matchPaths(config));
     const matched = match !== undefined;

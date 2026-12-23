@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { evaluate, onlySkippablePaths } from "@/checkers";
 import { Outputs, type ResolvedConfig, resolveConfig } from "@/config";
+import { getHeadCommitMessage } from "@/github/commit";
 import { getChangedFiles } from "@/github/files";
 import { resolveHandler } from "@/workflow";
 
@@ -18,6 +19,10 @@ vi.mock("@actions/core", () => ({
 vi.mock("@/checkers", () => ({
   evaluate: vi.fn(),
   onlySkippablePaths: vi.fn(),
+}));
+
+vi.mock("@/github/commit", () => ({
+  getHeadCommitMessage: vi.fn(),
 }));
 
 vi.mock("@/github/files", () => ({
@@ -42,6 +47,7 @@ const baseConfig: ResolvedConfig = {
   signals: { tags: [], patterns: [], labels: [], skipPaths: [] },
   control: { onMatch: "report", githubToken: "token", dryRun: false },
   context: { commitMessage: "", prTitle: "", prLabels: [] },
+  readPrCommit: false,
 };
 
 describe("run", () => {
@@ -109,6 +115,22 @@ describe("run", () => {
 
     expect(core.setOutput).toHaveBeenCalledWith(Outputs.REASON, "paths");
     expect(core.setOutput).toHaveBeenCalledWith(Outputs.MATCHED, "docs/**");
+  });
+
+  it("evaluates the head commit message when asked to", async () => {
+    vi.mocked(resolveConfig).mockReturnValue({
+      ...baseConfig,
+      readPrCommit: true,
+    });
+    vi.mocked(getHeadCommitMessage).mockResolvedValue("docs [ci-skip]");
+    vi.mocked(evaluate).mockReturnValue(undefined);
+
+    await run();
+
+    expect(evaluate).toHaveBeenLastCalledWith(baseConfig.signals, {
+      ...baseConfig.context,
+      commitMessage: "docs [ci-skip]",
+    });
   });
 
   it("fails the action with the error message when resolving config throws", async () => {

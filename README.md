@@ -223,7 +223,8 @@ as standard JavaScript regular expressions.
 | `signal_tags`         | No       | `[ci-skip],[skip-ci]` | Comma-separated substrings to match against the commit message and PR title             |
 | `signal_patterns`     | No       | -                     | Comma-separated regex patterns to match against the commit message and PR title         |
 | `signal_labels`       | No       | `ci-skip,skip-ci`     | Comma-separated PR label names that trigger a belay order                               |
-| `skip_paths`      | No       | -                     | Globs; skip when a pull request changes only matching files                             |
+| `read_pr_commit`      | No       | `false`               | Also match the head commit message on `pull_request` events (`contents: read`)          |
+| `skip_paths`          | No       | -                     | Globs; skip when a pull request changes only matching files                             |
 | `ignore_fork_signals` | No | `false`             | Ignore the commit message and PR title of pull requests from forks (labels still apply) |
 | `on_match`            | No       | `report`              | Action to execute on match. Accepted values: `report`, `cancel`                         |
 | `dry_run`             | No       | `false`               | Report the decision only: `issued` stays `false`, nothing is cancelled                  |
@@ -237,7 +238,7 @@ as standard JavaScript regular expressions.
 |---------------|-----------------------------------------------------------|
 | `issued`      | `"true"` if a belay order was issued, `"false"` otherwise |
 | `would_issue` | The decision regardless of `dry_run`                      |
-| `reason`      | `tag`, `pattern` or `label`; empty if nothing matched     |
+| `reason`      | `tag`, `pattern`, `label` or `paths`; empty if none       |
 | `matched`     | The configured signal that matched; empty if nothing did  |
 
 > [!NOTE]
@@ -256,6 +257,10 @@ order is issued if **any** of them matches.
 
 Substring matching against the commit message (`push` events) and PR title
 (`pull_request` events). Fast and simple - use for conventional skip markers.
+
+With `read_pr_commit: "true"` the head commit message is matched on pull
+requests too. Note that a marker in the last commit then skips the checks for
+the whole pull request.
 
 ```yaml
 signal_tags: "[ci-skip],[skip-ci],[docs-only]"

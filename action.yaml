@@ -47,6 +47,14 @@ inputs:
       Requires `pull-requests: read`.
     required: false
 
+  read_pr_commit:
+    description: |
+      When `true`, the message of the head commit is read on pull request events
+      too. Requires `contents: read`.
+      Accepted values: true, false.
+    required: false
+    default: "false"
+
   ignore_fork_signals:
     description: |
       When `true`, the commit message and pull request title of a pull request
@@ -73,7 +81,7 @@ inputs:
   github_token:
     description: |
       GitHub token used for GitHub API requests (`on_match: cancel`,
-      `skip_paths`).
+      `skip_paths`, `read_pr_commit`).
     required: false
     default: "${{ github.token }}"
 

@@ -19,6 +19,7 @@ export interface ResolvedConfig {
   signals: SignalConfig;
   control: WorkflowControl;
   context: GitContext;
+  readPrCommit: boolean;
 }
 
 /**
@@ -48,14 +49,18 @@ export function resolveConfig(): ResolvedConfig {
 
   let context = getGitContext();
 
-  if (
-    ignoreForkSignals &&
-    isForkPullRequest(github.context.payload as Payload)
-  ) {
+  const ignored =
+    ignoreForkSignals && isForkPullRequest(github.context.payload as Payload);
+
+  if (ignored) {
     context = { ...context, commitMessage: "", prTitle: "" };
   }
 
-  return { signals, control, context };
+  const readPrCommit =
+    parseBoolean(core.getInput(Inputs.READ_PR_COMMIT), Inputs.READ_PR_COMMIT) &&
+    !ignored;
+
+  return { signals, control, context, readPrCommit };
 }
 
 /** A comma, unless it belongs to a regex quantifier such as `{1,3}`. */

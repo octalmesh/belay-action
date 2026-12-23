@@ -6,6 +6,7 @@ export const Inputs = {
   SIGNAL_PATTERNS: "signal_patterns",
   SIGNAL_LABELS: "signal_labels",
   SKIP_PATHS: "skip_paths",
+  READ_PR_COMMIT: "read_pr_commit",
   IGNORE_FORK_SIGNALS: "ignore_fork_signals",
   ON_MATCH: "on_match",
   DRY_RUN: "dry_run",

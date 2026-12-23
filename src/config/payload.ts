@@ -21,7 +21,7 @@ export interface PullRequestPayload {
     changed_files?: number;
     title: string;
     labels: Label[];
-    head?: { repo?: { full_name: string } | null };
+    head?: { sha?: string; repo?: { full_name: string } | null };
   } | null;
   repository?: { full_name?: string };
 }
