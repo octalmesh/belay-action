@@ -15,4 +15,6 @@ export const Inputs = {
  */
 export const Outputs = {
   ISSUED: "issued",
+  REASON: "reason",
+  MATCHED: "matched",
 } as const;

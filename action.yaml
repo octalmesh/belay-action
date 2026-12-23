@@ -67,6 +67,14 @@ outputs:
     description: |
       Returns "true" if a belay order was issued, "false" otherwise.
 
+  reason:
+    description: |
+      Kind of signal that matched: "tag", "pattern" or "label". Empty if none.
+
+  matched:
+    description: |
+      The configured tag, pattern or label that matched. Empty if none.
+
 # Execution runtime environment
 runs:
   using: "node24"

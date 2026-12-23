@@ -19,7 +19,7 @@ vi.mock("@/checkers", () => ({
 }));
 
 vi.mock("@/config", () => ({
-  Outputs: { ISSUED: "issued" },
+  Outputs: { ISSUED: "issued", REASON: "reason", MATCHED: "matched" },
   resolveConfig: vi.fn(),
 }));
 
@@ -36,20 +36,25 @@ const baseConfig: ResolvedConfig = {
 describe("run", () => {
   it("sets the issued output to true and executes the handler when a belay order is issued", async () => {
     vi.mocked(resolveConfig).mockReturnValue(baseConfig);
-    vi.mocked(evaluate).mockReturnValue(true);
+    vi.mocked(evaluate).mockReturnValue({
+      reason: "tag",
+      matched: "[ci-skip]",
+    });
     const execute = vi.fn().mockResolvedValue(undefined);
     vi.mocked(resolveHandler).mockReturnValue({ execute });
 
     await run();
 
     expect(core.setOutput).toHaveBeenCalledWith(Outputs.ISSUED, "true");
+    expect(core.setOutput).toHaveBeenCalledWith(Outputs.REASON, "tag");
+    expect(core.setOutput).toHaveBeenCalledWith(Outputs.MATCHED, "[ci-skip]");
     expect(resolveHandler).toHaveBeenCalledWith(baseConfig.control.onMatch);
     expect(execute).toHaveBeenCalledWith(baseConfig.control.githubToken);
   });
 
   it("sets the issued output to false and skips the handler when no belay order is issued", async () => {
     vi.mocked(resolveConfig).mockReturnValue(baseConfig);
-    vi.mocked(evaluate).mockReturnValue(false);
+    vi.mocked(evaluate).mockReturnValue(undefined);
     vi.mocked(resolveHandler).mockClear();
 
     await run();
@@ -81,7 +86,10 @@ describe("run", () => {
 
   it("fails the action with the error message when the handler throws", async () => {
     vi.mocked(resolveConfig).mockReturnValue(baseConfig);
-    vi.mocked(evaluate).mockReturnValue(true);
+    vi.mocked(evaluate).mockReturnValue({
+      reason: "tag",
+      matched: "[ci-skip]",
+    });
     vi.mocked(resolveHandler).mockReturnValue({
       execute: vi.fn().mockRejectedValue(new Error("cancel failed")),
     });

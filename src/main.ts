@@ -12,7 +12,8 @@ import { resolveHandler } from "@/workflow";
 export async function run(): Promise<void> {
   try {
     const config = resolveConfig();
-    const issued = evaluate(config.signals, config.context);
+    const match = evaluate(config.signals, config.context);
+    const issued = match !== undefined;
 
     core.debug(`Signal tags: ${config.signals.tags.join(", ")}`);
     core.debug(`Signal patterns: ${config.signals.patterns.join(", ")}`);
@@ -24,6 +25,8 @@ export async function run(): Promise<void> {
     core.debug(`On match: ${config.control.onMatch}`);
 
     core.setOutput(Outputs.ISSUED, String(issued));
+    core.setOutput(Outputs.REASON, match?.reason ?? "");
+    core.setOutput(Outputs.MATCHED, match?.matched ?? "");
 
     if (issued) {
       const handler = resolveHandler(config.control.onMatch);
