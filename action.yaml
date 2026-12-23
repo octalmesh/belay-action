@@ -20,41 +20,44 @@ branding:
 # Input parameters configuration
 inputs:
   signal_tags:
-    description: >
+    # prettier-ignore
+    description: |
       Comma-separated list of substrings to match against the commit message
       and pull request title. If any substring is found, a belay order is issued.
     required: false
     default: "[ci-skip],[skip-ci]"
 
   signal_patterns:
-    description: >
+    description: |
       Comma-separated list of regex patterns to match against the commit message
       and pull request title. If any pattern matches, a belay order is issued.
     required: false
 
   signal_labels:
-    description: >
+    description: |
       Comma-separated list of pull request label names. If any label is applied
       to the pull request, a belay order is issued.
     required: false
     default: "ci-skip,skip-ci"
 
   on_match:
-    description: >
+    description: |
       Action to execute when a belay order is issued.
       Accepted values: report, cancel.
     required: false
     default: "report"
 
   github_token:
-    description: "GitHub token used to interact with the GitHub API."
+    description: |
+      GitHub token used for GitHub API requests when `on_match` is `cancel`.
     required: false
-    default: ${{ github.token }}
+    default: "${{ github.token }}"
 
 # Output parameters configuration
 outputs:
   issued:
-    description: "Returns 'true' if a belay order was issued, 'false' otherwise."
+    description: |
+      Returns "true" if a belay order was issued, "false" otherwise.
 
 # Execution runtime environment
 runs:

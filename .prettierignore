@@ -5,10 +5,12 @@
 .git/
 .github/
 
+.prettierrc
+pnpm-lock.yaml
 *.md
-*.yml
-*.yaml
+*.markdown
 *.json
+*.xml
 
 # ============================================================================ #
 #                                 IDE / Editor                                 #
@@ -107,6 +109,7 @@ yarn-error.log*
 
 # Testing
 coverage/
+.vitest/
 
 # TypeScript
 *.tsbuildinfo
