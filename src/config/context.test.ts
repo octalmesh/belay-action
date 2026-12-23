@@ -1,9 +1,34 @@
-import { describe, expect, it } from "vitest";
+import * as github from "@actions/github";
 
-import { buildContext } from "./context";
+import { describe, expect, it, vi } from "vitest";
+
+import { buildContext, getGitContext } from "./context";
 import { type Payload } from "./payload";
 
 const emptyPayload: Payload = {};
+
+vi.mock("@actions/github", () => ({
+  context: { payload: {} },
+}));
+
+describe("getGitContext", () => {
+  it("builds a GitContext from the real GitHub Actions event payload", () => {
+    vi.mocked(github).context.payload = {
+      head_commit: { message: "feat: read from real context" },
+      pull_request: {
+        number: 1,
+        title: "chore: pr",
+        labels: [{ name: "ci-skip" }],
+      },
+    };
+
+    expect(getGitContext()).toEqual({
+      commitMessage: "feat: read from real context",
+      prTitle: "chore: pr",
+      prLabels: ["ci-skip"],
+    });
+  });
+});
 
 describe("buildContext", () => {
   it("returns empty strings and array when payload is empty", () => {

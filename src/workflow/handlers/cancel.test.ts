@@ -1,11 +1,27 @@
+import * as core from "@actions/core";
 import * as github from "@actions/github";
 
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { buildCancelParams } from "./cancel";
+import { CancelHandler, buildCancelParams } from "./cancel";
 
-/** A constant run ID used for testing purposes. */
 const FAKE_RUN_ID = 13;
+
+const cancelWorkflowRun = vi.fn();
+
+vi.mock("@actions/core", () => ({
+  info: vi.fn(),
+}));
+
+vi.mock("@actions/github", () => ({
+  context: {
+    repo: { owner: "OctalMesh", repo: "belay-action" },
+    runId: 13,
+  },
+  getOctokit: vi.fn(() => ({
+    rest: { actions: { cancelWorkflowRun } },
+  })),
+}));
 
 describe("buildCancelParams", () => {
   const fakeContext = {
@@ -31,5 +47,56 @@ describe("buildCancelParams", () => {
       repo: "belay-action",
       run_id: FAKE_RUN_ID,
     });
+  });
+});
+
+describe("CancelHandler", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    cancelWorkflowRun.mockClear();
+    vi.mocked(core.info).mockClear();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("requests cancellation of the current run via the GitHub API", async () => {
+    const execution = new CancelHandler().execute("token");
+
+    await vi.runAllTimersAsync();
+    await execution;
+
+    expect(github.getOctokit).toHaveBeenCalledWith("token");
+    expect(cancelWorkflowRun).toHaveBeenCalledWith({
+      owner: "OctalMesh",
+      repo: "belay-action",
+      run_id: FAKE_RUN_ID,
+    });
+  });
+
+  it("logs that cancellation was requested", async () => {
+    const execution = new CancelHandler().execute("token");
+
+    await vi.runAllTimersAsync();
+    await execution;
+
+    expect(core.info).toHaveBeenCalledWith(
+      "Workflow cancellation requested - run will be marked as cancelled.",
+    );
+  });
+
+  it("waits for the cancellation delay before resolving", async () => {
+    let resolved = false;
+    const execution = new CancelHandler()
+      .execute("token")
+      .then(() => (resolved = true));
+
+    await vi.advanceTimersByTimeAsync(2_999);
+    expect(resolved).toBe(false);
+
+    await vi.advanceTimersByTimeAsync(1);
+    await execution;
+    expect(resolved).toBe(true);
   });
 });
