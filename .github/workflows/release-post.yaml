@@ -1,0 +1,129 @@
+# ============================================================================ #
+#                            Post-Release Workflow                             #
+# ============================================================================ #
+# Runs on every push to release, i.e. right after the release PR is merged.    #
+#                                                                              #
+#  - tag-release: if the version on release has no tag yet, cuts the annotated #
+#    tag "vX.Y.Z" and opens a DRAFT GitHub Release with its changelog section. #
+#    The major tag moves only when a maintainer publishes that draft.          #
+#  - sync-dev: merges release back into dev.                                   #
+#                                                                              #
+# Auth: the GitHub App (BOT_CLIENT_ID, BOT_PRIVATE_KEY). The App must be on    #
+# the bypass list of the dev ruleset to push the sync merge.                   #
+#                                                                              #
+# See: docs/RELEASING.md - for more details on the release process.            #
+# ============================================================================ #
+
+name: "Releasing: Post-Release"
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["release"]
+
+concurrency:
+  group: "post-release"
+  cancel-in-progress: false
+
+permissions:
+  contents: "read"
+
+defaults:
+  run:
+    shell: "bash"
+
+jobs:
+  tag-release:
+    name: "Tag & Draft Release"
+    runs-on: "ubuntu-latest"
+    timeout-minutes: 10
+
+    steps:
+      - name: "Setup: GitHub App token"
+        id: "app"
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.BOT_CLIENT_ID || vars.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+
+      - name: "Setup: Checkout repository"
+        uses: actions/checkout@v7
+        with:
+          ref: "release"
+          fetch-depth: 0
+          fetch-tags: true
+          token: ${{ steps.app.outputs.token }}
+
+      - name: "Setup: Git identity"
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          SLUG: ${{ steps.app.outputs.app-slug }}
+        run: |
+          ID=$(gh api "/users/${SLUG}[bot]" --jq .id)
+          git config user.name "${SLUG}[bot]"
+          git config user.email "${ID}+${SLUG}[bot]@users.noreply.github.com"
+
+      - name: "Run: Tag and draft the release"
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          VERSION=$(jq -r .version package.json)
+          TAG="v$VERSION"
+
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
+            echo "Tag $TAG already exists - skipping the tag."
+          else
+            git tag --annotate "$TAG" --message "Belay Action $TAG" HEAD
+            git push origin "refs/tags/$TAG"
+          fi
+
+          if gh release list --limit 200 --json tagName | jq -e --arg tag "$TAG" 'any(.[]; .tagName == $tag)' >/dev/null; then
+            echo "Release $TAG already exists - skipping."
+            exit 0
+          fi
+
+          bash .github/scripts/changelog-section.sh "$VERSION" > /tmp/release-notes.md
+
+          gh release create "$TAG" --draft --verify-tag \
+            --title "Belay Action $TAG" \
+            --notes-file /tmp/release-notes.md
+
+  sync-dev:
+    name: "Sync Dev"
+    runs-on: "ubuntu-latest"
+    timeout-minutes: 10
+
+    steps:
+      - name: "Setup: GitHub App token"
+        id: "app"
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.BOT_CLIENT_ID || vars.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+
+      - name: "Setup: Checkout repository"
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          token: ${{ steps.app.outputs.token }}
+
+      - name: "Setup: Git identity"
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          SLUG: ${{ steps.app.outputs.app-slug }}
+        run: |
+          ID=$(gh api "/users/${SLUG}[bot]" --jq .id)
+          git config user.name "${SLUG}[bot]"
+          git config user.email "${ID}+${SLUG}[bot]@users.noreply.github.com"
+
+      - name: "Run: Merge release into dev"
+        run: |
+          git fetch origin dev release
+          git checkout -B dev origin/dev
+
+          if ! git merge origin/release --message "chore: sync release into dev [ci-skip]"; then
+            echo "::error::Merging release into dev produced conflicts - resolve them manually with a regular PR."
+            exit 1
+          fi
+
+          git push origin dev

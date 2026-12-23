@@ -3,7 +3,7 @@
 
 <div align="center">
   <h6>
-    <a rel="noopener noreferrer" href="README.md">Readme</a>
+    <a rel="noopener noreferrer" href="../README.md">Readme</a>
     ·
     <a rel="noopener noreferrer" href="CODE_OF_CONDUCT.md">Code of Conduct</a>
     ·
@@ -11,11 +11,13 @@
     ·
     <a rel="noopener noreferrer" href="SECURITY.md">Security Policy</a>
     ·
-    <a rel="noopener noreferrer" href="LICENSE.md">License</a>
+    <a rel="noopener noreferrer" href="ACCESSIBILITY.md">Accessibility</a>
+    ·
+    <a rel="noopener noreferrer" href="RELEASING.md">Releasing</a>
+    ·
+    <a rel="noopener noreferrer" href="../LICENSE.md">License</a>
   </h6>
 </div>
-
-<h1></h1>
 
 ## What kind of support is available
 
@@ -44,8 +46,8 @@ We provide best-effort, community-driven support for:
 
 | Topic                               | Channel                                                                     |
 |-------------------------------------|-----------------------------------------------------------------------------|
-| **Bugs & feature requests**         | [Open an issue](https://github.com/OctalMesh/belay-action/issues) on GitHub |
-| **General questions & discussions** | [GitHub Discussions](https://github.com/OctalMesh/belay-action/discussions) |
+| **Bugs & feature requests**         | [Open an issue](https://github.com/octalmesh/belay-action/issues) on GitHub |
+| **General questions & discussions** | [GitHub Discussions](https://github.com/octalmesh/belay-action/discussions) |
 | **Security vulnerabilities**        | Follow [`SECURITY.md`](SECURITY.md) - **do not report publicly**            |
 
 ## Before opening an issue

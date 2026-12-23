@@ -6,7 +6,7 @@
   =====================
   -->
   <br />
-  <a rel="noopener noreferrer" href="https://github.com/OctalMesh/belay-action">
+  <a rel="noopener noreferrer" href="https://github.com/octalmesh/belay-action">
     <picture>
       <source media="(prefers-color-scheme: light)" srcset="./.github/assets/svg/belay_logo.svg">
       <img alt="Belay" src="./.github/assets/svg/belay_logo_white.svg">
@@ -20,39 +20,39 @@
   -->
   <div>
     <!-- Repo Stars Badge -->
-    <a rel="noopener noreferrer" href="https://github.com/OctalMesh/belay-action/stargazers">
+    <a rel="noopener noreferrer" href="https://github.com/octalmesh/belay-action/stargazers">
       <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/github/stars/OctalMesh/belay-action?style=for-the-badge&logo=starship&color=363636&labelColor=464646" />
-        <img alt="Stars" src="https://img.shields.io/github/stars/OctalMesh/belay-action?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+DQogIDxwYXRoIGZpbGw9IiMzNjM2MzYiIGQ9Ik04IC4yNWEuNzUuNzUgMCAwIDEgLjY3My40MThsMS44ODIgMy44MTUgNC4yMS42MTJhLjc1Ljc1IDAgMCAxIC40MTYgMS4yNzlsLTMuMDQ2IDIuOTcuNzE5IDQuMTkyYS43NTEuNzUxIDAgMCAxLTEuMDg4Ljc5MUw4IDEyLjM0N2wtMy43NjYgMS45OGEuNzUuNzUgMCAwIDEtMS4wODgtLjc5bC43Mi00LjE5NEwuODE4IDYuMzc0YS43NS43NSAwIDAgMSAuNDE2LTEuMjhsNC4yMS0uNjExTDcuMzI3LjY2OEEuNzUuNzUgMCAwIDEgOCAuMjVabTAgMi40NDVMNi42MTUgNS41YS43NS43NSAwIDAgMS0uNTY0LjQxbC0zLjA5Ny40NSAyLjI0IDIuMTg0YS43NS43NSAwIDAgMSAuMjE2LjY2NGwtLjUyOCAzLjA4NCAyLjc2OS0xLjQ1NmEuNzUuNzUgMCAwIDEgLjY5OCAwbDIuNzcgMS40NTYtLjUzLTMuMDg0YS43NS43NSAwIDAgMSAuMjE2LS42NjRsMi4yNC0yLjE4My0zLjA5Ni0uNDVhLjc1Ljc1IDAgMCAxLS41NjQtLjQxTDggMi42OTRaIi8+DQo8L3N2Zz4=&color=fff&labelColor=eaeaea" />
+        <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/github/stars/octalmesh/belay-action?style=for-the-badge&logo=starship&color=363636&labelColor=464646" />
+        <img alt="Stars" src="https://img.shields.io/github/stars/octalmesh/belay-action?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+DQogIDxwYXRoIGZpbGw9IiMzNjM2MzYiIGQ9Ik04IC4yNWEuNzUuNzUgMCAwIDEgLjY3My40MThsMS44ODIgMy44MTUgNC4yMS42MTJhLjc1Ljc1IDAgMCAxIC40MTYgMS4yNzlsLTMuMDQ2IDIuOTcuNzE5IDQuMTkyYS43NTEuNzUxIDAgMCAxLTEuMDg4Ljc5MUw4IDEyLjM0N2wtMy43NjYgMS45OGEuNzUuNzUgMCAwIDEtMS4wODgtLjc5bC43Mi00LjE5NEwuODE4IDYuMzc0YS43NS43NSAwIDAgMSAuNDE2LTEuMjhsNC4yMS0uNjExTDcuMzI3LjY2OEEuNzUuNzUgMCAwIDEgOCAuMjVabTAgMi40NDVMNi42MTUgNS41YS43NS43NSAwIDAgMS0uNTY0LjQxbC0zLjA5Ny40NSAyLjI0IDIuMTg0YS43NS43NSAwIDAgMSAuMjE2LjY2NGwtLjUyOCAzLjA4NCAyLjc2OS0xLjQ1NmEuNzUuNzUgMCAwIDEgLjY5OCAwbDIuNzcgMS40NTYtLjUzLTMuMDg0YS43NS43NSAwIDAgMSAuMjE2LS42NjRsMi4yNC0yLjE4My0zLjA5Ni0uNDVhLjc1Ljc1IDAgMCAxLS41NjQtLjQxTDggMi42OTRaIi8+DQo8L3N2Zz4=&color=fff&labelColor=eaeaea" />
       </picture>
     </a>
     <!-- Repo Contributors Badge -->
-    <a rel="noopener noreferrer" href="https://github.com/OctalMesh/belay-action/contributors">
+    <a rel="noopener noreferrer" href="https://github.com/octalmesh/belay-action/contributors">
       <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/github/contributors/OctalMesh/belay-action?style=for-the-badge&logo=githubsponsors&logoColor=fff&color=363636&labelColor=464646" />
-        <img alt="Contributors" src="https://img.shields.io/github/contributors/OctalMesh/belay-action?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+DQogIDxwYXRoIGZpbGw9IiMzNjM2MzYiIGQ9Ik0yIDUuNWEzLjUgMy41IDAgMSAxIDUuOSAyLjU1IDUuNSA1LjUgMCAwIDEgMy4wMyA0LjA4Ljc1Ljc1IDAgMSAxLTEuNDguMjQgNCA0IDAgMCAwLTcuOSAwIC43NS43NSAwIDAgMS0xLjQ4LS4yNEE1LjUgNS41IDAgMCAxIDMuMSA4LjA1IDMuNSAzLjUgMCAwIDEgMiA1LjVaTTExIDRhMyAzIDAgMCAxIDIuMjIgNS4wMiA1LjAxIDUuMDEgMCAwIDEgMi41NiAzLjAxLjc1Ljc1IDAgMCAxLS44OC45NS43NS43NSAwIDAgMS0uNTUtLjUxIDMuNSAzLjUgMCAwIDAtMi41My0yLjM3Ljc1Ljc1IDAgMCAxLS41Ny0uNzN2LS4zNWEuNzUuNzUgMCAwIDEgLjQyLS42OEExLjUgMS41IDAgMCAwIDExIDUuNS43NS43NSAwIDAgMSAxMSA0Wm0tNS41LS41YTIgMiAwIDEgMCAwIDQgMiAyIDAgMCAwIDAtNFoiLz4NCjwvc3ZnPg==&color=fff&labelColor=eaeaea" />
+        <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/github/contributors/octalmesh/belay-action?style=for-the-badge&logo=githubsponsors&logoColor=fff&color=363636&labelColor=464646" />
+        <img alt="Contributors" src="https://img.shields.io/github/contributors/octalmesh/belay-action?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+DQogIDxwYXRoIGZpbGw9IiMzNjM2MzYiIGQ9Ik0yIDUuNWEzLjUgMy41IDAgMSAxIDUuOSAyLjU1IDUuNSA1LjUgMCAwIDEgMy4wMyA0LjA4Ljc1Ljc1IDAgMSAxLTEuNDguMjQgNCA0IDAgMCAwLTcuOSAwIC43NS43NSAwIDAgMS0xLjQ4LS4yNEE1LjUgNS41IDAgMCAxIDMuMSA4LjA1IDMuNSAzLjUgMCAwIDEgMiA1LjVaTTExIDRhMyAzIDAgMCAxIDIuMjIgNS4wMiA1LjAxIDUuMDEgMCAwIDEgMi41NiAzLjAxLjc1Ljc1IDAgMCAxLS44OC45NS43NS43NSAwIDAgMS0uNTUtLjUxIDMuNSAzLjUgMCAwIDAtMi41My0yLjM3Ljc1Ljc1IDAgMCAxLS41Ny0uNzN2LS4zNWEuNzUuNzUgMCAwIDEgLjQyLS42OEExLjUgMS41IDAgMCAwIDExIDUuNS43NS43NSAwIDAgMSAxMSA0Wm0tNS41LS41YTIgMiAwIDEgMCAwIDQgMiAyIDAgMCAwIDAtNFoiLz4NCjwvc3ZnPg==&color=fff&labelColor=eaeaea" />
       </picture>
     </a>
     <!-- Version Badge -->
-    <a rel="noopener noreferrer" href="https://github.com/OctalMesh/belay-action/releases/latest">
+    <a rel="noopener noreferrer" href="https://github.com/octalmesh/belay-action/releases/latest">
       <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/github/v/release/OctalMesh/belay-action?style=for-the-badge&color=363636&labelColor=464646&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEgNy44di01UTEuMiAxLjIgMi44IDFoNXEuNyAwIDEuMi41bDYuMyA2LjNhMiAyIDAgMCAxIDAgMi40bC01IDVhMiAyIDAgMCAxLTIuNSAwTDEuNSA5QTIgMiAwIDAgMSAxIDcuOG0xLjUgMFY4bDYuMyA2LjJoLjRsNS01di0uNEw4IDIuNmwtLjItLjFoLTVsLS4zLjNaTTYgNWExIDEgMCAxIDEgMCAyIDEgMSAwIDAgMSAwLTIiLz48L3N2Zz4=" />
-        <img alt="License" src="https://img.shields.io/github/v/release/OctalMesh/belay-action?style=for-the-badge&color=fff&labelColor=eaeaea&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PHBhdGggZmlsbD0iIzM2MzYzNiIgZD0iTTEgNy44di01UTEuMiAxLjIgMi44IDFoNXEuNyAwIDEuMi41bDYuMyA2LjNhMiAyIDAgMCAxIDAgMi40bC01IDVhMiAyIDAgMCAxLTIuNSAwTDEuNSA5QTIgMiAwIDAgMSAxIDcuOG0xLjUgMFY4bDYuMyA2LjJoLjRsNS01di0uNEw4IDIuNmwtLjItLjFoLTVsLS4zLjNaTTYgNWExIDEgMCAxIDEgMCAyIDEgMSAwIDAgMSAwLTIiLz48L3N2Zz4=" />
+        <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/github/v/release/octalmesh/belay-action?style=for-the-badge&color=363636&labelColor=464646&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEgNy44di01UTEuMiAxLjIgMi44IDFoNXEuNyAwIDEuMi41bDYuMyA2LjNhMiAyIDAgMCAxIDAgMi40bC01IDVhMiAyIDAgMCAxLTIuNSAwTDEuNSA5QTIgMiAwIDAgMSAxIDcuOG0xLjUgMFY4bDYuMyA2LjJoLjRsNS01di0uNEw4IDIuNmwtLjItLjFoLTVsLS4zLjNaTTYgNWExIDEgMCAxIDEgMCAyIDEgMSAwIDAgMSAwLTIiLz48L3N2Zz4=" />
+        <img alt="License" src="https://img.shields.io/github/v/release/octalmesh/belay-action?style=for-the-badge&color=fff&labelColor=eaeaea&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PHBhdGggZmlsbD0iIzM2MzYzNiIgZD0iTTEgNy44di01UTEuMiAxLjIgMi44IDFoNXEuNyAwIDEuMi41bDYuMyA2LjNhMiAyIDAgMCAxIDAgMi40bC01IDVhMiAyIDAgMCAxLTIuNSAwTDEuNSA5QTIgMiAwIDAgMSAxIDcuOG0xLjUgMFY4bDYuMyA2LjJoLjRsNS01di0uNEw4IDIuNmwtLjItLjFoLTVsLS4zLjNaTTYgNWExIDEgMCAxIDEgMCAyIDEgMSAwIDAgMSAwLTIiLz48L3N2Zz4=" />
       </picture>
     </a>
     <br />
     <!-- Repo Views Badge -->
-    <a rel="noopener noreferrer" href="https://hits.sh/github.com/OctalMesh/belay-action">
+    <a rel="noopener noreferrer" href="https://hits.sh/github.com/octalmesh/belay-action">
       <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://hits.sh/github.com/OctalMesh/belay-action.svg?style=for-the-badge&label=Views&logo=github&color=363636&labelColor=464646" />
-        <img alt="Views" src="https://hits.sh/github.com/OctalMesh/belay-action.svg?style=for-the-badge&label=Views&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPjxwYXRoIGZpbGw9IiMzNjM2MzYiIGQ9Ik01MTIgMGE1MTIgNTEyIDAgMCAwLTE2MiA5OThjMjYgNCAzNS0xMSAzNS0yNXYtOTVjLTEyOSAyNC0xNjItMzEtMTczLTYwLTUtMTUtMzAtNjAtNTItNzItMTgtMTAtNDQtMzQtMS0zNCA0MS0xIDY5IDM3IDc5IDUyIDQ2IDc4IDEyMCA1NiAxNDkgNDIgNS0zMyAxOC01NSAzMy02OC0xMTQtMTMtMjMzLTU3LTIzMy0yNTMgMC01NiAyMC0xMDIgNTItMTM3LTUtMTMtMjMtNjYgNS0xMzYgMCAwIDQzLTE0IDE0MSA1MmE0NzUgNDc1IDAgMCAxIDI1NiAwYzk4LTY2IDE0MS01MiAxNDEtNTIgMjggNzAgMTAgMTIzIDUgMTM2IDMzIDM1IDUzIDgxIDUzIDEzNyAwIDE5Ny0xMjAgMjQwLTIzNCAyNTMgMTkgMTYgMzUgNDcgMzUgOTVsLTEgMTQwYzAgMTQgMTAgMzAgMzUgMjVBNTEzIDUxMyAwIDAgMCA1MTIgMFoiLz48L3N2Zz4=&color=fff&labelColor=eaeaea" />
+        <source media="(prefers-color-scheme: light)" srcset="https://hits.sh/github.com/octalmesh/belay-action.svg?style=for-the-badge&label=Views&logo=github&color=363636&labelColor=464646" />
+        <img alt="Views" src="https://hits.sh/github.com/octalmesh/belay-action.svg?style=for-the-badge&label=Views&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPjxwYXRoIGZpbGw9IiMzNjM2MzYiIGQ9Ik01MTIgMGE1MTIgNTEyIDAgMCAwLTE2MiA5OThjMjYgNCAzNS0xMSAzNS0yNXYtOTVjLTEyOSAyNC0xNjItMzEtMTczLTYwLTUtMTUtMzAtNjAtNTItNzItMTgtMTAtNDQtMzQtMS0zNCA0MS0xIDY5IDM3IDc5IDUyIDQ2IDc4IDEyMCA1NiAxNDkgNDIgNS0zMyAxOC01NSAzMy02OC0xMTQtMTMtMjMzLTU3LTIzMy0yNTMgMC01NiAyMC0xMDIgNTItMTM3LTUtMTMtMjMtNjYgNS0xMzYgMCAwIDQzLTE0IDE0MSA1MmE0NzUgNDc1IDAgMCAxIDI1NiAwYzk4LTY2IDE0MS01MiAxNDEtNTIgMjggNzAgMTAgMTIzIDUgMTM2IDMzIDM1IDUzIDgxIDUzIDEzNyAwIDE5Ny0xMjAgMjQwLTIzNCAyNTMgMTkgMTYgMzUgNDcgMzUgOTVsLTEgMTQwYzAgMTQgMTAgMzAgMzUgMjVBNTEzIDUxMyAwIDAgMCA1MTIgMFoiLz48L3N2Zz4=&color=fff&labelColor=eaeaea" />
       </picture>
     </a>
     <!-- License Badge -->
     <a rel="noopener noreferrer" href="LICENSE.md">
       <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/github/license/OctalMesh/belay-action?style=for-the-badge&color=363636&labelColor=464646&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTguOC44VjJoMXEuMyAwIC44LjJsMS4zLjhoMi40YS44LjggMCAwIDEgMCAxLjVoLS41TDE2IDkuMmExIDEgMCAwIDEtLjEuOGwtLjUtLjUuNS41di4xbC0uOC40cS0uNi41LTIgLjVhNSA1IDAgMCAxLTItLjVsLS43LS40YTEgMSAwIDAgMS0uMi0xbDItNC42cS0uNiAwLTEtLjJMMTAgMy41SDguN1YxM2gyLjZhLjguOCAwIDAgMSAwIDEuNUg0LjhhLjguOCAwIDAgMSAwLTEuNWgyLjVWMy41SDZMNSA0LjNsLTEgLjIgMiA0LjdhMSAxIDAgMCAxLS4xLjhsLS41LS41LjUuNXYuMWwtLjguNHEtLjYuNS0yIC41YTUgNSAwIDAgMS0yLS41bC0uNy0uNEExIDEgMCAwIDEgMCA5bDItNC42aC0uNGEuOC44IDAgMCAxIDAtMS41aDIuNGwxLjMtLjguOS0uMmgxVi44YS44LjggMCAwIDEgMS41IDBtMi45IDguNHEuNC4zIDEuMy4zYy45IDAgMS0uMSAxLjMtLjNMMTMgNi4zWm0tMTAgMHEuNC4zIDEuMy4zYy45IDAgMS0uMSAxLjMtLjNMMyA2LjNaIi8+PC9zdmc+" />
-        <img alt="License" src="https://img.shields.io/github/license/OctalMesh/belay-action?style=for-the-badge&color=fff&labelColor=eaeaea&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PHBhdGggZmlsbD0iIzM2MzYzNiIgZD0iTTguOC44VjJoMXEuMyAwIC44LjJsMS4zLjhoMi40YS44LjggMCAwIDEgMCAxLjVoLS41TDE2IDkuMmExIDEgMCAwIDEtLjEuOGwtLjUtLjUuNS41di4xbC0uOC40cS0uNi41LTIgLjVhNSA1IDAgMCAxLTItLjVsLS43LS40YTEgMSAwIDAgMS0uMi0xbDItNC42cS0uNiAwLTEtLjJMMTAgMy41SDguN1YxM2gyLjZhLjguOCAwIDAgMSAwIDEuNUg0LjhhLjguOCAwIDAgMSAwLTEuNWgyLjVWMy41SDZMNSA0LjNsLTEgLjIgMiA0LjdhMSAxIDAgMCAxLS4xLjhsLS41LS41LjUuNXYuMWwtLjguNHEtLjYuNS0yIC41YTUgNSAwIDAgMS0yLS41bC0uNy0uNEExIDEgMCAwIDEgMCA5bDItNC42aC0uNGEuOC44IDAgMCAxIDAtMS41aDIuNGwxLjMtLjguOS0uMmgxVi44YS44LjggMCAwIDEgMS41IDBtMi45IDguNHEuNC4zIDEuMy4zYy45IDAgMS0uMSAxLjMtLjNMMTMgNi4zWm0tMTAgMHEuNC4zIDEuMy4zYy45IDAgMS0uMSAxLjMtLjNMMyA2LjNaIi8+PC9zdmc+" />
+        <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/github/license/octalmesh/belay-action?style=for-the-badge&color=363636&labelColor=464646&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTguOC44VjJoMXEuMyAwIC44LjJsMS4zLjhoMi40YS44LjggMCAwIDEgMCAxLjVoLS41TDE2IDkuMmExIDEgMCAwIDEtLjEuOGwtLjUtLjUuNS41di4xbC0uOC40cS0uNi41LTIgLjVhNSA1IDAgMCAxLTItLjVsLS43LS40YTEgMSAwIDAgMS0uMi0xbDItNC42cS0uNiAwLTEtLjJMMTAgMy41SDguN1YxM2gyLjZhLjguOCAwIDAgMSAwIDEuNUg0LjhhLjguOCAwIDAgMSAwLTEuNWgyLjVWMy41SDZMNSA0LjNsLTEgLjIgMiA0LjdhMSAxIDAgMCAxLS4xLjhsLS41LS41LjUuNXYuMWwtLjguNHEtLjYuNS0yIC41YTUgNSAwIDAgMS0yLS41bC0uNy0uNEExIDEgMCAwIDEgMCA5bDItNC42aC0uNGEuOC44IDAgMCAxIDAtMS41aDIuNGwxLjMtLjguOS0uMmgxVi44YS44LjggMCAwIDEgMS41IDBtMi45IDguNHEuNC4zIDEuMy4zYy45IDAgMS0uMSAxLjMtLjNMMTMgNi4zWm0tMTAgMHEuNC4zIDEuMy4zYy45IDAgMS0uMSAxLjMtLjNMMyA2LjNaIi8+PC9zdmc+" />
+        <img alt="License" src="https://img.shields.io/github/license/octalmesh/belay-action?style=for-the-badge&color=fff&labelColor=eaeaea&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PHBhdGggZmlsbD0iIzM2MzYzNiIgZD0iTTguOC44VjJoMXEuMyAwIC44LjJsMS4zLjhoMi40YS44LjggMCAwIDEgMCAxLjVoLS41TDE2IDkuMmExIDEgMCAwIDEtLjEuOGwtLjUtLjUuNS41di4xbC0uOC40cS0uNi41LTIgLjVhNSA1IDAgMCAxLTItLjVsLS43LS40YTEgMSAwIDAgMS0uMi0xbDItNC42cS0uNiAwLTEtLjJMMTAgMy41SDguN1YxM2gyLjZhLjguOCAwIDAgMSAwIDEuNUg0LjhhLjguOCAwIDAgMSAwLTEuNWgyLjVWMy41SDZMNSA0LjNsLTEgLjIgMiA0LjdhMSAxIDAgMCAxLS4xLjhsLS41LS41LjUuNXYuMWwtLjguNHEtLjYuNS0yIC41YTUgNSAwIDAgMS0yLS41bC0uNy0uNEExIDEgMCAwIDEgMCA5bDItNC42aC0uNGEuOC44IDAgMCAxIDAtMS41aDIuNGwxLjMtLjguOS0uMmgxVi44YS44LjggMCAwIDEgMS41IDBtMi45IDguNHEuNC4zIDEuMy4zYy45IDAgMS0uMSAxLjMtLjNMMTMgNi4zWm0tMTAgMHEuNC4zIDEuMy4zYy45IDAgMS0uMSAxLjMtLjNMMyA2LjNaIi8+PC9zdmc+" />
       </picture>
     </a>
   </div>
@@ -64,15 +64,21 @@
   -->
   <h6>
     <br />
-    <a rel="noopener noreferrer" href="CODE_OF_CONDUCT.md">Code of Conduct</a>
+    <a rel="noopener noreferrer" href="docs/CODE_OF_CONDUCT.md">Code of Conduct</a>
     ·
-    <a rel="noopener noreferrer" href="CONTRIBUTING.md">Contributing</a>
+    <a rel="noopener noreferrer" href="docs/CONTRIBUTING.md">Contributing</a>
     ·
-    <a rel="noopener noreferrer" href="SECURITY.md">Security Policy</a>
+    <a rel="noopener noreferrer" href="docs/SECURITY.md">Security Policy</a>
     ·
-    <a rel="noopener noreferrer" href="SUPPORT.md">Support</a>
+    <a rel="noopener noreferrer" href="docs/SUPPORT.md">Support</a>
+    ·
+    <a rel="noopener noreferrer" href="docs/ACCESSIBILITY.md">Accessibility</a>
+    ·
+    <a rel="noopener noreferrer" href="docs/RELEASING.md">Releasing</a>
     ·
     <a rel="noopener noreferrer" href="LICENSE.md">License</a>
+    ·
+    <a rel="noopener noreferrer" href="examples/README.md">Examples</a>
   </h6>
 </div>
 <div align="justify">
@@ -108,6 +114,34 @@ a single reusable action.
 | **Issued**      | The `issued` output - `"true"` if any signal matched, `"false"` otherwise                 |
 
 <div align="center">
+  <h2>How It Works</h2>
+</div>
+
+The following diagram illustrates the lifecycle of a GitHub workflow run when
+evaluated by Belay Action:
+
+```mermaid
+flowchart LR
+  E["GitHub event<br/>push / pull request"] --> B["Belay<br/>evaluate signals"]
+  Y[("Signals<br/>tags, patterns, labels")] -.-> B
+  B -->|"no match"| P(["issued = false"])
+  B -->|"match"| M(["issued = true"])
+  M -->|"on_match: report"| R["Workflow continues"]
+  M -->|"on_match: cancel"| C["Run cancelled<br/>via GitHub API"]
+
+  classDef stage  filter:none, fill:#39363f1e, stroke:#3d444d, rx:16, ry:16
+  classDef data   filter:none, fill:#39363f1e, stroke:#3d444d, stroke-dasharray:4 3
+  classDef result filter:none, fill:#1f6feb1e, stroke:#1f6feb
+
+  class E,B,R,C stage
+  class Y data
+  class P,M result
+```
+
+Belay reads the event, checks it against the signals and sets `issued`. On a
+match with `on_match: cancel` it also cancels the workflow run.
+
+<div align="center">
   <h2>Usage</h2>
 </div>
 
@@ -124,12 +158,9 @@ jobs:
     outputs:
       should_skip: ${{ steps.belay.outputs.issued }}
     steps:
-      - name: "Setup: Checkout repository"
-        uses: actions/checkout@v6
-
       - name: "Run: Belay"
         id: belay
-        uses: OctalMesh/belay-action@v1
+        uses: octalmesh/belay-action@v1
         with:
           signal_tags: "[ci-skip],[skip-ci]"
           signal_labels: "ci-skip,skip-ci"
@@ -155,11 +186,8 @@ jobs:
     permissions:
       actions: write # Required for cancel mode
     steps:
-      - name: "Setup: Checkout repository"
-        uses: actions/checkout@v6
-
       - name: "Run: Belay"
-        uses: OctalMesh/belay-action@v1
+        uses: octalmesh/belay-action@v1
         with:
           signal_tags: "[ci-skip],[skip-ci]"
           on_match: "cancel"
@@ -176,7 +204,7 @@ Use `signal_patterns` for more expressive matching. Patterns are evaluated
 as standard JavaScript regular expressions.
 
 ```yaml
-- uses: OctalMesh/belay-action@v1
+- uses: octalmesh/belay-action@v1
   with:
     signal_patterns: "^chore\\(deps\\),^chore\\(release\\)"
     signal_labels: "dependencies,release"
@@ -186,25 +214,48 @@ as standard JavaScript regular expressions.
 > [!TIP]
 > Escape backslashes in YAML - `\(` becomes `\\(` in the input string.
 
+### Report or cancel
+
+|                | `report` with `if:`             | `cancel`                           |
+|----------------|---------------------------------|------------------------------------|
+| Effect         | The guarded jobs are skipped    | The whole current run is cancelled |
+| Commit status  | Green if everything else passes | Red cross                          |
+| Required check | Passes                          | Does not pass, merging is blocked  |
+
+`cancel` only affects the current workflow run; other workflows keep running.
+Use `!cancelled()` instead of `always()` in job conditions, so that a canceled
+run stays canceled while a failed skip check doesn't skip your jobs:
+
+```yaml
+if: ${{ !cancelled() && needs.check.outputs.should_skip != 'true' }}
+```
+
 <div align="center">
   <h2>Inputs</h2>
 </div>
 
-| Input             | Required | Default               | Description                                                                             |
-|-------------------|----------|-----------------------|-----------------------------------------------------------------------------------------|
-| `signal_tags`     | No       | `[ci-skip],[skip-ci]` | Comma-separated substrings to match against the commit message and PR title             |
-| `signal_patterns` | No       | -                     | Comma-separated regex patterns to match against the commit message and PR title         |
-| `signal_labels`   | No       | `ci-skip,skip-ci`     | Comma-separated PR label names that trigger a belay order                               |
-| `on_match`        | No       | `report`              | Action to execute on match. Accepted values: `report`, `cancel`                         |
-| `github_token`    | No       | `${{ github.token }}` | GitHub token used to cancel the workflow run. Required only when `on_match` is `cancel` |
+| Input                 | Required | Default               | Description                                                                             |
+|-----------------------|----------|-----------------------|-----------------------------------------------------------------------------------------|
+| `signal_tags`         | No       | `[ci-skip],[skip-ci]` | Comma-separated substrings to match against the commit message and PR title             |
+| `signal_patterns`     | No       | -                     | Comma-separated regex patterns to match against the commit message and PR title         |
+| `signal_labels`       | No       | `ci-skip,skip-ci`     | Comma-separated PR label names that trigger a belay order                               |
+| `read_pr_commit`      | No       | `false`               | Also match the head commit message on `pull_request` events (`contents: read`)          |
+| `skip_paths`          | No       | -                     | Globs; skip when a pull request changes only matching files                             |
+| `ignore_fork_signals` | No       | `false`               | Ignore the commit message and PR title of pull requests from forks (labels still apply) |
+| `on_match`            | No       | `report`              | Action to execute on match. Accepted values: `report`, `cancel`                         |
+| `dry_run`             | No       | `false`               | Report the decision only: `issued` stays `false`, nothing is cancelled                  |
+| `github_token`        | No       | `${{ github.token }}` | GitHub token used to cancel the workflow run. Required only when `on_match` is `cancel` |
 
 <div align="center">
   <h2>Outputs</h2>
 </div>
 
-| Output   | Description                                               |
-|----------|-----------------------------------------------------------|
-| `issued` | `"true"` if a belay order was issued, `"false"` otherwise |
+| Output        | Description                                               |
+|---------------|-----------------------------------------------------------|
+| `issued`      | `"true"` if a belay order was issued, `"false"` otherwise |
+| `would_issue` | The decision regardless of `dry_run`                      |
+| `reason`      | `tag`, `pattern`, `label` or `paths`; empty if none       |
+| `matched`     | The configured signal that matched; empty if nothing did  |
 
 > [!NOTE]
 > The `issued` output is always set regardless of the `on_match` value.
@@ -215,13 +266,17 @@ as standard JavaScript regular expressions.
   <h2>Signals</h2>
 </div>
 
-Belay evaluates three independent signal types. A belay order is issued if
-**any** signal matches.
+Belay evaluates tags, patterns, labels and, optionally, changed paths. A belay
+order is issued if **any** of them matches.
 
 ### Tags
 
-Substring matching against the commit message and PR title. Fast and simple -
-use for conventional skip markers.
+Substring matching against the commit message (`push` events) and PR title
+(`pull_request` events). Fast and simple - use for conventional skip markers.
+
+With `read_pr_commit: "true"` the head commit message is matched on pull
+requests too. Note that a marker in the last commit then skips the checks for
+the whole pull request.
 
 ```yaml
 signal_tags: "[ci-skip],[skip-ci],[docs-only]"
@@ -242,6 +297,37 @@ signal_patterns: "^chore\\(deps\\),^docs:"
 Each pattern is compiled as a JavaScript `RegExp` and tested independently.
 The first match issues a belay order.
 
+The list is comma-separated; the comma of a quantifier such as `{1,3}` is kept.
+Write any other literal comma as `\x2c`
+(`\\x2c` inside a double-quoted YAML string).
+
+### Paths
+
+Skip when a pull request changes only files you list. Unlike the native `paths`
+filter, the job is still reported, so required checks don't stay pending.
+
+```yaml
+permissions:
+  pull-requests: read
+
+steps:
+  - uses: octalmesh/belay-action@v1
+    with:
+      skip_paths: |
+        docs/**
+        *.md
+        **/*.md
+```
+
+Ignored on `push` events and whenever the full file list is unavailable.
+`**` does not enter directories whose name starts with a dot.
+
+### Pull requests from forks
+
+The author of a pull request controls its title, so a fork can skip your jobs,
+and a skipped job passes a required check. Set `ignore_fork_signals: "true"` to
+trust only labels on forks.
+
 ### Labels
 
 PR label matching. Evaluated only on `pull_request` events - on `push` events
@@ -252,17 +338,17 @@ signal_labels: "ci-skip,dependencies,release"
 ```
 
 > [!TIP]
-> Combine all three signal types in a single step. Belay evaluates them in
-> parallel and stops at the first match.
+> Combine all three signal types in a single step. Belay checks them in a
+> short-circuiting order and stops evaluating as soon as a match is found.
 
 <div align="center">
   <h2>Permissions</h2>
 </div>
 
-| Mode     | Required permission        |
-|----------|----------------------------|
-| `report` | `contents: read` (default) |
-| `cancel` | `actions: write`           |
+| Mode     | Required permission | Details                                                                      |
+|----------|---------------------|------------------------------------------------------------------------------|
+| `report` | None                | Belay does not require any special GitHub token permissions.                 |
+| `cancel` | `actions: write`    | Allows the action to cancel the current workflow run through the GitHub API. |
 
 Permissions can be set at the workflow or job level:
 
@@ -283,8 +369,8 @@ permissions:
   <!-- OctalMesh Logo -->
   <a rel="noopener noreferrer" target="_blank" href="https://octalmesh.com">
     <picture>
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/logo/svg/octal_mesh_center.svg" />
-      <img alt="OctalMesh" src="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/logo/svg/octal_mesh_center_white.svg" height="48" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/logo/svg/octal_mesh_center.svg" />
+      <img alt="OctalMesh" src="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/logo/svg/octal_mesh_center_white.svg" height="48" />
     </picture>
   </a>
   <br /><br />
@@ -293,48 +379,48 @@ permissions:
     <!-- Telegram Badge -->
     <a rel="noopener noreferrer" target="_blank" href="https://octalmesh.com/telegram">
       <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/telegram.svg" />
-        <img alt="Telegram" src="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/telegram_white.svg" width="48" />
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/telegram.svg" />
+        <img alt="Telegram" src="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/telegram_white.svg" width="48" />
       </picture>
     </a>
     &nbsp;
     <!-- YouTube Badge -->
     <a rel="noopener noreferrer" target="_blank" href="https://octalmesh.com/youtube">
       <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/youtube.svg" />
-        <img alt="YouTube" src="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/youtube_white.svg" width="48" />
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/youtube.svg" />
+        <img alt="YouTube" src="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/youtube_white.svg" width="48" />
       </picture>
     </a>
     &nbsp;
     <!-- TikTok Badge -->
     <a rel="noopener noreferrer" target="_blank" href="https://octalmesh.com/tiktok">
       <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/tiktok.svg" />
-        <img alt="TikTok" src="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/tiktok_white.svg" width="48" />
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/tiktok.svg" />
+        <img alt="TikTok" src="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/tiktok_white.svg" width="48" />
       </picture>
     </a>
     &nbsp;
     <!-- Instagram Badge -->
     <a rel="noopener noreferrer" target="_blank" href="https://octalmesh.com/instagram">
       <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/instagram.svg" />
-        <img alt="Instagram" src="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/instagram_white.svg" width="48" />
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/instagram.svg" />
+        <img alt="Instagram" src="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/instagram_white.svg" width="48" />
       </picture>
     </a>
     &nbsp;
     <!-- X Badge -->
     <a rel="noopener noreferrer" target="_blank" href="https://octalmesh.com/x">
       <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/x.svg" />
-        <img alt="X" src="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/x_white.svg" width="48" />
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/x.svg" />
+        <img alt="X" src="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/x_white.svg" width="48" />
       </picture>
     </a>
     &nbsp;
     <!-- Reddit Badge -->
     <a rel="noopener noreferrer" target="_blank" href="https://octalmesh.com/reddit">
       <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/reddit.svg" />
-        <img alt="Reddit" src="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/reddit_white.svg" width="48" />
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/reddit.svg" />
+        <img alt="Reddit" src="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/reddit_white.svg" width="48" />
       </picture>
     </a>
   </div>
@@ -350,7 +436,7 @@ permissions:
     <ul>
       <li>Feel free to use this project for any purpose, including commercial applications.</li>
       <li>You are permitted to modify, distribute, and include this project in any form, as long as the original copyright notice is retained.</li>
-      <li>If you share or publish modified versions, attribution to the original <a rel="noopener noreferrer" href="https://github.com/OctalMesh/belay-action">GitHub repository</a> is appreciated.</li>
+      <li>If you share or publish modified versions, attribution to the original <a rel="noopener noreferrer" href="https://github.com/octalmesh/belay-action">GitHub repository</a> is appreciated.</li>
       <li>This software is provided "as is", without any warranties or guarantees, as detailed in the license terms.</li>
     </ul>
   </div>

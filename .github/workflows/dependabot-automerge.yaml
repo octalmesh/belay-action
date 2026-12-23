@@ -1,0 +1,73 @@
+# ============================================================================ #
+#                        Dependabot Auto-merge Workflow                        #
+# ============================================================================ #
+# Turns on auto-merge for the "dev-tooling" group of Dependabot: patch and     #
+# minor updates of devDependencies. Everything else waits for a human.         #
+#                                                                              #
+# Auto-merge only queues the merge; GitHub performs it when every REQUIRED     #
+# check is green. Without required checks it would merge immediately, so the   #
+# job refuses to run until a ruleset on dev requires some.                     #
+#                                                                              #
+# Auth: the GitHub App (BOT_CLIENT_ID, BOT_PRIVATE_KEY), added to the          #
+# Dependabot secrets too. A merge made with its token triggers the push        #
+# workflows on dev; one made with GITHUB_TOKEN would not.                      #
+#                                                                              #
+# Security: pull_request_target is used for the secrets. Nothing from the      #
+# pull request is checked out or executed.                                     #
+# ============================================================================ #
+
+name: "Dependabot: Auto-merge"
+
+on:
+  pull_request_target:
+    branches: ["dev"]
+    types: ["opened", "reopened", "synchronize"]
+
+permissions:
+  contents: "read"
+
+defaults:
+  run:
+    shell: "bash"
+
+jobs:
+  automerge:
+    name: "Auto-merge"
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: "ubuntu-latest"
+    timeout-minutes: 5
+
+    env:
+      GH_REPO: ${{ github.repository }}
+      PR_URL: ${{ github.event.pull_request.html_url }}
+
+    steps:
+      - name: "Setup: Dependabot metadata"
+        id: "meta"
+        uses: dependabot/fetch-metadata@v3
+
+      - name: "Check: dev requires status checks"
+        if: steps.meta.outputs.dependency-group == 'dev-tooling'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          required=$(gh api "repos/$GH_REPO/rules/branches/dev" \
+            --jq '[.[] | select(.type == "required_status_checks")] | length')
+          if [ "$required" = "0" ]; then
+            echo "::error::No ruleset on dev requires status checks - not auto-merging."
+            exit 1
+          fi
+
+      - name: "Setup: GitHub App token"
+        id: "app"
+        if: steps.meta.outputs.dependency-group == 'dev-tooling'
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.BOT_CLIENT_ID || vars.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+
+      - name: "Run: Enable auto-merge"
+        if: steps.meta.outputs.dependency-group == 'dev-tooling'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: 'gh pr merge "$PR_URL" --auto --squash'

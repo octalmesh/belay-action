@@ -8,4 +8,6 @@ export interface SignalConfig {
   patterns: string[];
   /** Pull request label names that trigger a belay order. */
   labels: string[];
+  /** Globs of files whose changes alone trigger a belay order. */
+  skipPaths: string[];
 }

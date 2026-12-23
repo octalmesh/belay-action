@@ -2,102 +2,101 @@
 #                        Dependabot Configuration File                         #
 # ============================================================================ #
 # This file defines the Dependabot configuration for this project. It keeps    #
-# both npm dependencies and GitHub Actions up to date by opening pull requests #
-# on a weekly schedule, grouped by ecosystem.                                  #
+# both pnpm dependencies and GitHub Actions up to date by opening pull         #
+# requests once a month.                                                       #
 #                                                                              #
+# Dependencies are grouped by type and by family, so that pull requests don't  #
+# fight over the lockfile:                                                     #
+#  - dev-tooling: patch/minor of devDependencies. Merges itself once the       #
+#                 required checks pass (dependabot-automerge.yaml).            #
+#  - production:  patch/minor of what is bundled into dist/. Reviewed by hand. #
+#  - majors:      one pull request per family, reviewed by hand.               #
+#  - actions:     all GitHub Actions in one, reviewed by hand (they run next   #
+#                 to the release secrets).                                     #
+#                                                                              #
+# Security updates ignore the schedule and the cooldown: they open as soon as  #
+# an advisory appears.                                                         #
+#                                                                              #
+# See: docs/RELEASING.md - Dependency updates                                  #
 # See: https://dependabot.com                                                  #
 # ============================================================================ #
 
 version: 2
 
 updates:
-  # Keep pnpm dependencies up to date
+  # pnpm dependencies
   - package-ecosystem: "npm"
     directory: "/"
     target-branch: "dev"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 10
 
-    # Runs every Monday
+    # Runs every first day of the month at 6:00 AM UTC
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
+      time: "06:00"
 
-    reviewers:
-      - "OctalMesh/development"
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
 
     labels:
       - "Dependencies"
 
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+
     groups:
-      # TypeScript ecosystem packages
-      typescript:
-        patterns:
-          - "typescript"
-          - "typescript-*"
+      dev-tooling:
+        dependency-type: "development"
+        update-types: ["minor", "patch"]
 
-      # ESLint ecosystem packages
-      eslint:
-        patterns:
-          - "eslint"
-          - "eslint-*"
-          - "@eslint/*"
-          - "typescript-eslint"
+      production:
+        dependency-type: "production"
+        update-types: ["minor", "patch"]
 
-      # Prettier ecosystem packages
-      prettier:
-        patterns:
-          - "prettier"
-          - "prettier-*"
-          - "@trivago/prettier-*"
+      # Majors of packages that only work when they move together
+      actions-toolkit-major:
+        patterns: ["@actions/*"]
+        update-types: ["major"]
 
-      # Testing-related packages
-      testing:
-        patterns:
-          - "vitest"
-          - "@vitest/*"
-          - "vite-*"
-          - "@vitejs/*"
+      vite-major:
+        patterns: ["vite", "vitest", "@vitest/*"]
+        update-types: ["major"]
 
-      # Build and CLI tools
-      dev-tools:
-        patterns:
-          - "tsup"
-          - "npm-check-updates"
+      prettier-major:
+        patterns: ["prettier", "prettier-*", "@trivago/prettier-*"]
+        update-types: ["major"]
 
-      # TypeScript types packages
-      types:
-        patterns:
-          - "@types/node"
-
-    # Ignore major version updates for critical dependencies to prevent breaking
-    # changes without manual review
+    # Majors that need a migration of their own - do them by hand.
     ignore:
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
-      - dependency-name: "eslint"
-        update-types: [ "version-update:semver-major" ]
-      - dependency-name: "typescript-eslint"
-        update-types: [ "version-update:semver-major" ]
 
-  # Keep GitHub Actions up to date
+      - dependency-name: "oxlint-tsgolint"
+        update-types: ["version-update:semver-major"]
+
+  # GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
     target-branch: "dev"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 2
 
-    # Runs every Monday
+    # Runs every first day of the month at 6:00 AM UTC
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
+      time: "06:00"
 
-    reviewers:
-      - "OctalMesh/development"
+    cooldown:
+      default-days: 7
 
     labels:
       - "Dependencies"
 
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+
     groups:
-      # GitHub Actions ecosystem packages
-      github-actions:
-        patterns:
-          - "*"
+      actions:
+        patterns: ["*"]

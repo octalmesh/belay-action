@@ -20,41 +20,89 @@ branding:
 # Input parameters configuration
 inputs:
   signal_tags:
-    description: >
+    # prettier-ignore
+    description: |
       Comma-separated list of substrings to match against the commit message
       and pull request title. If any substring is found, a belay order is issued.
     required: false
     default: "[ci-skip],[skip-ci]"
 
   signal_patterns:
-    description: >
+    description: |
       Comma-separated list of regex patterns to match against the commit message
       and pull request title. If any pattern matches, a belay order is issued.
     required: false
 
   signal_labels:
-    description: >
+    description: |
       Comma-separated list of pull request label names. If any label is applied
       to the pull request, a belay order is issued.
     required: false
     default: "ci-skip,skip-ci"
 
+  skip_paths:
+    description: |
+      Comma or newline separated glob patterns. On pull request events a belay
+      order is issued when every changed file matches one of them.
+      Requires `pull-requests: read`.
+    required: false
+
+  read_pr_commit:
+    description: |
+      When `true`, the message of the head commit is read on pull request events
+      too. Requires `contents: read`.
+      Accepted values: true, false.
+    required: false
+    default: "false"
+
+  ignore_fork_signals:
+    description: |
+      When `true`, the commit message and pull request title of a pull request
+      from a fork are ignored. Labels still apply.
+      Accepted values: true, false.
+    required: false
+    default: "false"
+
   on_match:
-    description: >
+    description: |
       Action to execute when a belay order is issued.
       Accepted values: report, cancel.
     required: false
     default: "report"
 
-  github_token:
-    description: "GitHub token used to interact with the GitHub API."
+  dry_run:
+    description: |
+      When `true`, only report the decision: `would_issue`, `reason` and
+      `matched` are set, `issued` stays "false" and nothing is cancelled.
+      Accepted values: true, false.
     required: false
-    default: ${{ github.token }}
+    default: "false"
+
+  github_token:
+    description: |
+      GitHub token used for GitHub API requests (`on_match: cancel`,
+      `skip_paths`, `read_pr_commit`).
+    required: false
+    default: "${{ github.token }}"
 
 # Output parameters configuration
 outputs:
   issued:
-    description: "Returns 'true' if a belay order was issued, 'false' otherwise."
+    description: |
+      Returns "true" if a belay order was issued, "false" otherwise.
+
+  would_issue:
+    description: |
+      The decision regardless of `dry_run`: "true" or "false".
+
+  reason:
+    description: |
+      Kind of signal that matched: "tag", "pattern", "label" or "paths". Empty if none.
+
+  matched:
+    description: |
+      The configured tag, pattern, label or path list that matched.
+      Empty if none.
 
 # Execution runtime environment
 runs:

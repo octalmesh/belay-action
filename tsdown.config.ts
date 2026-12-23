@@ -1,4 +1,3 @@
-// noinspection JSUnusedGlobalSymbols
 import { defineConfig } from "tsdown";
 
 /**
@@ -6,11 +5,12 @@ import { defineConfig } from "tsdown";
  *
  * @see {@link https://tsdown.dev Tsdown documentation}
  */
+// noinspection JSUnusedGlobalSymbols
 export default defineConfig({
   entry: ["src/index.ts"],
   platform: "node",
   format: "esm",
-  target: "es2025",
+  target: "node24",
   outExtensions() {
     return {
       js: ".js",
@@ -18,6 +18,7 @@ export default defineConfig({
   },
   deps: {
     alwaysBundle: ["@actions/core", "@actions/github"],
+    onlyBundle: false,
   },
   minify: true,
   clean: true,

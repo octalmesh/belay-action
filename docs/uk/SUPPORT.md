@@ -3,7 +3,7 @@
 
 <div align="center">
   <h6>
-    <a rel="noopener noreferrer" href="README.md">Readme</a>
+    <a rel="noopener noreferrer" href="../../README.md">Readme</a>
     ·
     <a rel="noopener noreferrer" href="CODE_OF_CONDUCT.md">Кодекс поведінки</a>
     ·
@@ -11,11 +11,13 @@
     ·
     <a rel="noopener noreferrer" href="SECURITY.md">Політика безпеки</a>
     ·
-    <a rel="noopener noreferrer" href="LICENSE.md">Ліцензія</a>
+    <a rel="noopener noreferrer" href="ACCESSIBILITY.md">Доступність</a>
+    ·
+    <a rel="noopener noreferrer" href="../RELEASING.md">Випуск</a>
+    ·
+    <a rel="noopener noreferrer" href="../../LICENSE.md">Ліцензія</a>
   </h6>
 </div>
-
-<h1></h1>
 
 ## Яка підтримка надається
 
@@ -44,8 +46,8 @@
 
 | Тема                                      | Канал                                                                         |
 |-------------------------------------------|-------------------------------------------------------------------------------|
-| **Помилки та запити на функціональність** | [Відкрийте issue](https://github.com/OctalMesh/belay-action/issues) на GitHub |
-| **Загальні запитання та обговорення**     | [GitHub Discussions](https://github.com/OctalMesh/belay-action/discussions)   |
+| **Помилки та запити на функціональність** | [Відкрийте issue](https://github.com/octalmesh/belay-action/issues) на GitHub |
+| **Загальні запитання та обговорення**     | [GitHub Discussions](https://github.com/octalmesh/belay-action/discussions)   |
 | **Вразливості безпеки**                   | Дотримуйтесь [`SECURITY.md`](SECURITY.md) - **не повідомляйте публічно**      |
 
 ## Перед створенням issue

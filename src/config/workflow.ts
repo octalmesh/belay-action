@@ -6,6 +6,8 @@ import { WorkflowActionType } from "@/workflow";
 export interface WorkflowControl {
   /** Action to execute when a belay order is issued. */
   onMatch: WorkflowActionType;
-  /** GitHub token used to interact with the GitHub API. */
+  /** GitHub token passed to the selected workflow handler. */
   githubToken: string;
+  /** Report the decision without acting on it. */
+  dryRun: boolean;
 }

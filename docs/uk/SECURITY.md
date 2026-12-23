@@ -3,7 +3,7 @@
 
 <div align="center">
   <h6>
-    <a rel="noopener noreferrer" href="README.md">Readme</a>
+    <a rel="noopener noreferrer" href="../../README.md">Readme</a>
     ·
     <a rel="noopener noreferrer" href="CODE_OF_CONDUCT.md">Кодекс поведінки</a>
     ·
@@ -11,11 +11,13 @@
     ·
     <a rel="noopener noreferrer" href="SUPPORT.md">Підтримка</a>
     ·
-    <a rel="noopener noreferrer" href="LICENSE.md">Ліцензія</a>
+    <a rel="noopener noreferrer" href="ACCESSIBILITY.md">Доступність</a>
+    ·
+    <a rel="noopener noreferrer" href="../RELEASING.md">Випуск</a>
+    ·
+    <a rel="noopener noreferrer" href="../../LICENSE.md">Ліцензія</a>
   </h6>
 </div>
-
-<h1></h1>
 
 > [!CAUTION]
 > **Не створюйте публічний issue, discussion або pull request для повідомлення
