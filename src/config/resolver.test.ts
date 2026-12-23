@@ -50,6 +50,17 @@ describe("resolveConfig", () => {
     expect(resolveConfig().signals.patterns).toEqual([]);
   });
 
+  it("keeps the comma of a regex quantifier inside one pattern", async () => {
+    await withInputs({ [Inputs.SIGNAL_PATTERNS]: "a{1,3},b{2,},{x,y}" });
+
+    expect(resolveConfig().signals.patterns).toEqual([
+      "a{1,3}",
+      "b{2,}",
+      "{x",
+      "y}",
+    ]);
+  });
+
   it("drops empty entries produced by stray commas", async () => {
     await withInputs({ [Inputs.SIGNAL_LABELS]: "ci-skip,,skip-ci," });
 

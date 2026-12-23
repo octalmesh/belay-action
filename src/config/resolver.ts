@@ -26,7 +26,7 @@ export interface ResolvedConfig {
 export function resolveConfig(): ResolvedConfig {
   const signals: SignalConfig = {
     tags: parseList(core.getInput(Inputs.SIGNAL_TAGS)),
-    patterns: parseList(core.getInput(Inputs.SIGNAL_PATTERNS)),
+    patterns: parseList(core.getInput(Inputs.SIGNAL_PATTERNS), LIST_SEPARATOR),
     labels: parseList(core.getInput(Inputs.SIGNAL_LABELS)),
   };
 
@@ -40,9 +40,12 @@ export function resolveConfig(): ResolvedConfig {
   return { signals, control, context };
 }
 
-function parseList(input: string): string[] {
+/** A comma, unless it belongs to a regex quantifier such as `{1,3}`. */
+const LIST_SEPARATOR = /(?<!\{\d+),|,(?!\d*\})/;
+
+function parseList(input: string, separator: string | RegExp = ","): string[] {
   return input
-    .split(",")
+    .split(separator)
     .map((s) => s.trim())
     .filter(Boolean);
 }

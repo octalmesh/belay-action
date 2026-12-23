@@ -270,6 +270,10 @@ signal_patterns: "^chore\\(deps\\),^docs:"
 Each pattern is compiled as a JavaScript `RegExp` and tested independently.
 The first match issues a belay order.
 
+The list is comma-separated; the comma of a quantifier such as `{1,3}` is kept.
+Write any other literal comma as `\x2c`
+(`\\x2c` inside a double-quoted YAML string).
+
 ### Labels
 
 PR label matching. Evaluated only on `pull_request` events - on `push` events
