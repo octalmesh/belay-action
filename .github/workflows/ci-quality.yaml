@@ -9,6 +9,9 @@
 # Skip tags (anywhere in commit message or PR title):                          #
 #   [ci-skip]      - skips all workflows                                       #
 #   [quality-skip] - skips this workflow only                                  #
+#                                                                              #
+# Jobs still run when the skip check itself fails, and for pull requests from  #
+# forks: a skipped job passes a required check.                                #
 # ============================================================================ #
 
 name: "CI: Quality"
@@ -60,7 +63,11 @@ jobs:
   quality:
     name: "Analyze"
     needs: "check"
-    if: needs.check.outputs.should_skip != 'true'
+    if: >-
+      ${{ !cancelled() &&
+      (needs.check.outputs.should_skip != 'true' ||
+      (github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name != github.repository)) }}
     runs-on: "ubuntu-latest"
     timeout-minutes: 15
 
@@ -96,10 +103,13 @@ jobs:
     name: "Changeset"
     needs: "check"
     if: >-
-      needs.check.outputs.should_skip != 'true' &&
+      ${{ !cancelled() &&
+      (needs.check.outputs.should_skip != 'true' ||
+      (github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name != github.repository)) &&
       github.event_name == 'pull_request' &&
       github.base_ref == 'dev' &&
-      github.actor != 'dependabot[bot]'
+      github.actor != 'dependabot[bot]' }}
     runs-on: "ubuntu-latest"
     timeout-minutes: 5
 

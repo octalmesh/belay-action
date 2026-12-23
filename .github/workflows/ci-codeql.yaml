@@ -11,6 +11,9 @@
 #   [ql-skip] - skips this workflow only                                       #
 #                                                                              #
 # Note: skip tags are ignored for scheduled runs.                              #
+#                                                                              #
+# Jobs still run when the skip check itself fails, and for pull requests from  #
+# forks: a skipped job passes a required check.                                #
 # ============================================================================ #
 
 name: "CI: CodeQL"
@@ -50,7 +53,11 @@ jobs:
   analyze:
     name: "Analyze (${{ matrix.language }})"
     needs: "check"
-    if: needs.check.outputs.should_skip != 'true'
+    if: >-
+      ${{ !cancelled() &&
+      (needs.check.outputs.should_skip != 'true' ||
+      (github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name != github.repository)) }}
     runs-on: "ubuntu-latest"
     timeout-minutes: 30
 
