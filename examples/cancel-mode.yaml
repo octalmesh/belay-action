@@ -7,30 +7,29 @@ name: "Condition Intercept (Cancel Mode)"
 
 on:
   push:
-    branches: ["main"]
+    branches:
+      - "main"
   pull_request:
-    branches: ["main"]
+    branches:
+      - "main"
 
 permissions:
-  contents: read
+  contents: "read"
   # CRITICAL: Required to authorize run termination via GitHub API. Without this,
   # Belay Action won't be able to abort the workflow execution on match.
-  actions: write
+  actions: "write"
 
 jobs:
   # 1. Intercept matching runs before spinning up any heavy execution nodes
   execution-guard:
     name: "Cancellation Guard"
-    runs-on: ubuntu-latest
+    runs-on: "ubuntu-latest"
     steps:
-      - name: "Checkout repository"
-        uses: actions/checkout@v6
-
       - name: "Evaluate Pipeline Signals"
         # NOTE: An explicit 'id' is NOT required here because Cancel Mode
         # terminates the run immediately on match, meaning you don't need to
         # forward outputs.
-        uses: OctalMesh/belay-action@v1
+        uses: "octalmesh/belay-action@v1"
         with:
           # An example of using tags as an additional signal source, this one
           # looks for the tag "[abort-run]" in commit messages
@@ -51,13 +50,14 @@ jobs:
     # Wait for the evaluation guard job to finish execution.
     # If a signal was matched, this job will NEVER be orchestrated or billed,
     # because the entire workflow run will already be terminated by the guard.
-    needs: execution-guard
+    needs: "execution-guard"
 
-    runs-on: ubuntu-latest
+    runs-on: "ubuntu-latest"
     steps:
       - name: "Checkout repository"
-        uses: actions/checkout@v6
+        uses: "actions/checkout@v7"
 
       - name: "Execute Project Tasks"
+        # prettier-ignore
         run: |
           echo "This step runs securely knowing the guard conditions were not satisfied."

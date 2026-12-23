@@ -5,7 +5,7 @@
   <h6>
     <a rel="noopener noreferrer" href="../README.md"><- Back to main README</a>
     &nbsp;·&nbsp;
-    <a rel="noopener noreferrer" href="../CONTRIBUTING.md">Contributing</a>
+    <a rel="noopener noreferrer" href="../docs/CONTRIBUTING.md">Contributing</a>
     &nbsp;·&nbsp;
     <a rel="noopener noreferrer" href="../LICENSE.md">License</a>
   </h6>
@@ -72,8 +72,8 @@ cp examples/cancel-mode.yaml ./.github/workflows/resonance-cascade.yaml
   <!-- OctalMesh Logo -->
   <a rel="noopener noreferrer" target="_blank" href="https://octalmesh.com">
     <picture>
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/logo/svg/octal_mesh_center.svg" />
-      <img alt="OctalMesh" src="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/logo/svg/octal_mesh_center_white.svg" height="48" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/logo/svg/octal_mesh_center.svg" />
+      <img alt="OctalMesh" src="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/logo/svg/octal_mesh_center_white.svg" height="48" />
     </picture>
   </a>
   <br /><br />
@@ -82,48 +82,48 @@ cp examples/cancel-mode.yaml ./.github/workflows/resonance-cascade.yaml
     <!-- Telegram Badge -->
     <a rel="noopener noreferrer" target="_blank" href="https://octalmesh.com/telegram">
       <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/telegram.svg" />
-        <img alt="Telegram" src="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/telegram_white.svg" width="48" />
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/telegram.svg" />
+        <img alt="Telegram" src="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/telegram_white.svg" width="48" />
       </picture>
     </a>
     &nbsp;
     <!-- YouTube Badge -->
     <a rel="noopener noreferrer" target="_blank" href="https://octalmesh.com/youtube">
       <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/youtube.svg" />
-        <img alt="YouTube" src="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/youtube_white.svg" width="48" />
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/youtube.svg" />
+        <img alt="YouTube" src="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/youtube_white.svg" width="48" />
       </picture>
     </a>
     &nbsp;
     <!-- TikTok Badge -->
     <a rel="noopener noreferrer" target="_blank" href="https://octalmesh.com/tiktok">
       <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/tiktok.svg" />
-        <img alt="TikTok" src="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/tiktok_white.svg" width="48" />
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/tiktok.svg" />
+        <img alt="TikTok" src="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/tiktok_white.svg" width="48" />
       </picture>
     </a>
     &nbsp;
     <!-- Instagram Badge -->
     <a rel="noopener noreferrer" target="_blank" href="https://octalmesh.com/instagram">
       <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/instagram.svg" />
-        <img alt="Instagram" src="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/instagram_white.svg" width="48" />
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/instagram.svg" />
+        <img alt="Instagram" src="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/instagram_white.svg" width="48" />
       </picture>
     </a>
     &nbsp;
     <!-- X Badge -->
     <a rel="noopener noreferrer" target="_blank" href="https://octalmesh.com/x">
       <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/x.svg" />
-        <img alt="X" src="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/x_white.svg" width="48" />
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/x.svg" />
+        <img alt="X" src="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/x_white.svg" width="48" />
       </picture>
     </a>
     &nbsp;
     <!-- Reddit Badge -->
     <a rel="noopener noreferrer" target="_blank" href="https://octalmesh.com/reddit">
       <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/reddit.svg" />
-        <img alt="Reddit" src="https://raw.githubusercontent.com/OctalMesh/OctalDesign/release/assets/icon/svg/reddit_white.svg" width="48" />
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/reddit.svg" />
+        <img alt="Reddit" src="https://raw.githubusercontent.com/octalmesh/octaldesign/release/assets/icon/svg/reddit_white.svg" width="48" />
       </picture>
     </a>
   </div>
@@ -132,14 +132,14 @@ cp examples/cancel-mode.yaml ./.github/workflows/resonance-cascade.yaml
   <div align="center">
     • • •
     <br /><br />
-    This project is licensed under the <a rel="noopener noreferrer" href="LICENSE.md">MIT License</a>
+    This project is licensed under the <a rel="noopener noreferrer" href="../LICENSE.md">MIT License</a>
     <br /><br />
   </div>
   <div align="justify">
     <ul>
       <li>Feel free to use this project for any purpose, including commercial applications.</li>
       <li>You are permitted to modify, distribute, and include this project in any form, as long as the original copyright notice is retained.</li>
-      <li>If you share or publish modified versions, attribution to the original <a rel="noopener noreferrer" href="https://github.com/OctalMesh/belay-action">GitHub repository</a> is appreciated.</li>
+      <li>If you share or publish modified versions, attribution to the original <a rel="noopener noreferrer" href="https://github.com/octalmesh/belay-action">GitHub repository</a> is appreciated.</li>
       <li>This software is provided "as is", without any warranties or guarantees, as detailed in the license terms.</li>
     </ul>
   </div>

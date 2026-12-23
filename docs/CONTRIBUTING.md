@@ -3,7 +3,7 @@
 
 <div align="center">
   <h6>
-    <a rel="noopener noreferrer" href="README.md">Readme</a>
+    <a rel="noopener noreferrer" href="../README.md">Readme</a>
     ·
     <a rel="noopener noreferrer" href="CODE_OF_CONDUCT.md">Code of Conduct</a>
     ·
@@ -11,7 +11,11 @@
     ·
     <a rel="noopener noreferrer" href="SUPPORT.md">Support</a>
     ·
-    <a rel="noopener noreferrer" href="LICENSE.md">License</a>
+    <a rel="noopener noreferrer" href="ACCESSIBILITY.md">Accessibility</a>
+    ·
+    <a rel="noopener noreferrer" href="RELEASING.md">Releasing</a>
+    ·
+    <a rel="noopener noreferrer" href="../LICENSE.md">License</a>
   </h6>
 </div>
 
@@ -36,6 +40,21 @@ When reporting a problem or proposing a change, include:
 - Relevant Node / pnpm / OS environment details
 - Configuration you used
 
+## Getting Started
+
+With [Node.js](https://nodejs.org) 22.22+ and [pnpm](https://pnpm.io) installed:
+
+```bash
+pnpm install
+pnpm run check   # typecheck, Oxlint, Prettier, tests with coverage, build
+```
+
+Branch from `dev` and open pull requests against it. Title them
+`type(scope): summary`, for example `fix(cancel): handle a finished run`.
+A change to shipped code needs a changeset (`pnpm run changeset`), see
+[Releasing](RELEASING.md). Do not commit a rebuilt `dist/`: the release
+pull request builds it.
+
 ## Pull Request Guidelines
 
 Keep pull requests focused and easy to review:
@@ -54,7 +73,7 @@ By participating in this project, you agree to follow the
 ## License
 
 By contributing to this repository, you agree that your contributions will be
-licensed under the [MIT License](LICENSE.md).
+licensed under the [MIT License](../LICENSE.md).
 
 <h1></h1>
 

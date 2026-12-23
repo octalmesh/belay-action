@@ -3,7 +3,7 @@
 
 <div align="center">
   <h6>
-    <a rel="noopener noreferrer" href="README.md">Readme</a>
+    <a rel="noopener noreferrer" href="../../README.md">Readme</a>
     ·
     <a rel="noopener noreferrer" href="CODE_OF_CONDUCT.md">Кодекс поведінки</a>
     ·
@@ -11,7 +11,11 @@
     ·
     <a rel="noopener noreferrer" href="SUPPORT.md">Підтримка</a>
     ·
-    <a rel="noopener noreferrer" href="LICENSE.md">Ліцензія</a>
+    <a rel="noopener noreferrer" href="ACCESSIBILITY.md">Доступність</a>
+    ·
+    <a rel="noopener noreferrer" href="../RELEASING.md">Випуск</a>
+    ·
+    <a rel="noopener noreferrer" href="../../LICENSE.md">Ліцензія</a>
   </h6>
 </div>
 
@@ -37,13 +41,28 @@ Belay це невелика GitHub Action на TypeScript, яка викорис
 - Відомості про відповідний Node / pnpm / ОС
 - Використана конфігурація
 
+## Початок роботи
+
+Потрібні [Node.js](https://nodejs.org) 22.22+ та [pnpm](https://pnpm.io):
+
+```bash
+pnpm install
+pnpm run check   # типи, Oxlint, Prettier, тести з покриттям, збірка
+```
+
+Створюйте гілку від `dev` та відкривайте pull request у неї. Назва:
+`type(scope): summary`, наприклад `fix(cancel): handle a finished run`.
+Зміна коду, що постачається, потребує changeset (`pnpm run changeset`), див.
+[Випуск](../RELEASING.md). Не комітьте перезібраний `dist/`: його збирає
+release pull request.
+
 ## Вимоги до Pull Request
 
 Робіть pull request-и вузькими за змістом і зручними для рев'ю:
 
 - [ ] Одна логічна зміна на pull request
 - [ ] Наявна структура проєкту та правила найменування збережені
-- [ ] Документація оновлена при зміні поведінки CLI або публічного SDK
+- [ ] Документація оновлена при зміні поведінки чи вхідних параметрів
 - [ ] Тести додані або оновлені, якщо зміна впливає на поведінку, яку можна
       перевірити автоматично
 - [ ] Немає не пов'язаних із задачею змін форматування
@@ -56,7 +75,7 @@ Belay це невелика GitHub Action на TypeScript, яка викорис
 ## Ліцензія
 
 Надсилаючи внески до цього репозиторію, ви погоджуєтеся, що вони будуть
-поширюватися на умовах [ліцензії MIT](LICENSE.md).
+поширюватися на умовах [ліцензії MIT](../../LICENSE.md).
 
 <h1></h1>
 
